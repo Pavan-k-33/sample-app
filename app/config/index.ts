@@ -6,4 +6,6 @@ export const API_URL = process.env.EXPO_PUBLIC_API_URL?.replace(/\/+$/, '') || D
 
 export const PRODUCTS_PATH = 'product.json';
 
+export const RICK_AND_MORTY_URL = 'https://rickandmortyapi.com/api';
+
 export const DEFAULT_PRODUCT_ID = 'tiger-medium-red';

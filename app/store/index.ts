@@ -3,10 +3,12 @@ import { setupListeners } from '@reduxjs/toolkit/query';
 
 // Core
 import cartReducer from './slices/cartSlice';
+import userReducer from './slices/userSlice';
 import { productApi } from '@services/productApi';
 
 const rootReducer = combineReducers({
   cart: cartReducer,
+  user: userReducer,
   [productApi.reducerPath]: productApi.reducer,
 });
 

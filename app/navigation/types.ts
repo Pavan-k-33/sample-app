@@ -1,3 +1,5 @@
+import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
+import type { CompositeScreenProps, NavigatorScreenParams } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 // Types
@@ -9,7 +11,14 @@ export type ShopStackParamList = {
   Bag: undefined;
 };
 
-export type ShopScreenProps<T extends keyof ShopStackParamList> = NativeStackScreenProps<
-  ShopStackParamList,
-  T
+export type TabParamList = {
+  Shop: NavigatorScreenParams<ShopStackParamList>;
+  Account: undefined;
+};
+
+export type ShopScreenProps<T extends keyof ShopStackParamList> = CompositeScreenProps<
+  NativeStackScreenProps<ShopStackParamList, T>,
+  BottomTabScreenProps<TabParamList>
 >;
+
+export type AccountScreenProps = BottomTabScreenProps<TabParamList, 'Account'>;
