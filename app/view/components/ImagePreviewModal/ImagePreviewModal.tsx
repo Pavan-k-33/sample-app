@@ -1,0 +1,36 @@
+import React from 'react';
+import { Image, Modal, Pressable, View } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+// Theme
+import { colors } from '@theme';
+import styles from './styles';
+
+type Props = {
+  visible: boolean;
+  uri?: string;
+  onClose: () => void;
+};
+
+const ImagePreviewModal = ({ visible, uri, onClose }: Props) => {
+  const insets = useSafeAreaInsets();
+
+  return (
+    <Modal visible={visible} animationType="fade" onRequestClose={onClose} statusBarTranslucent>
+      <View style={styles.container}>
+        {uri ? <Image source={{ uri }} style={styles.image} resizeMode="contain" /> : null}
+        <Pressable
+          onPress={onClose}
+          style={[styles.closeButton, { top: insets.top + 12 }]}
+          hitSlop={10}
+          accessibilityLabel="Close preview"
+        >
+          <MaterialIcons name="close" size={28} color={colors.black} />
+        </Pressable>
+      </View>
+    </Modal>
+  );
+};
+
+export default ImagePreviewModal;

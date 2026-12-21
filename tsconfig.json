@@ -1,0 +1,17 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@view/*": ["./app/view/*"],
+      "@navigation/*": ["./app/navigation/*"],
+      "@store": ["./app/store"],
+      "@store/*": ["./app/store/*"],
+      "@services/*": ["./app/services/*"],
+      "@app-types/*": ["./app/types/*"],
+      "@utils/*": ["./app/utils/*"],
+      "@config": ["./app/config"],
+      "@theme": ["./app/theme"]
+    }
+  }
+}
