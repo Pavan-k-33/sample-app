@@ -4,7 +4,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
 
 // Core
-import { DEFAULT_PRODUCT_ID, products } from '../../../mocks/products';
+import { DEFAULT_PRODUCT_ID } from '@config';
+import { useGetProductsQuery } from '@services/productApi';
 import { useAppDispatch } from '@store/hooks';
 import { addToBag } from '@store/thunks/cartThunks';
 
@@ -14,6 +15,7 @@ import SizePicker from '@view/components/SizePicker';
 import ColorPicker from '@view/components/ColorPicker';
 import ProductCard from '@view/components/ProductCard';
 import ImagePreviewModal from '@view/components/ImagePreviewModal';
+import StatusView from '@view/components/StatusView';
 
 // Utils
 import { formatPrice } from '@utils/format';
@@ -31,24 +33,29 @@ type Props = ShopScreenProps<'ProductDetails'>;
 const ProductDetailsScreen = ({ route, navigation }: Props) => {
   const dispatch = useAppDispatch();
   const productId = route.params?.productId ?? DEFAULT_PRODUCT_ID;
+  const { data: products, isLoading, isError, refetch } = useGetProductsQuery();
 
-  const product = useMemo(() => products.find((item) => item.id === productId), [productId]);
+  const product = useMemo(() => products?.find((item) => item.id === productId), [products, productId]);
 
   // keep the order from relatedProductIds and skip ids that don't exist anymore
   const relatedProducts = useMemo(() => {
-    if (!product) return [];
+    if (!products || !product) return [];
     return product.relatedProductIds
       .map((id) => products.find((item) => item.id === id))
       .filter((item): item is Product => Boolean(item));
-  }, [product]);
+  }, [products, product]);
 
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [selectedColorId, setSelectedColorId] = useState<string>();
   const [previewVisible, setPreviewVisible] = useState(false);
 
   const renderContent = () => {
+    if (isLoading) return <StatusView loading />;
+    if (isError) {
+      return <StatusView message="We couldn't load this product." onRetry={refetch} />;
+    }
     if (!product) {
-      return <Text style={styles.notFound}>This product is not available.</Text>;
+      return <StatusView message="This product is not available." />;
     }
 
     const colorId = selectedColorId ?? product.colors[0]?.id;

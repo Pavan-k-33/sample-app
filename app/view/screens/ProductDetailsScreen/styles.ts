@@ -15,11 +15,6 @@ export default StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingTop: spacing.lg + 6,
   },
-  notFound: {
-    textAlign: 'center',
-    marginTop: spacing.xl,
-    color: colors.textLight,
-  },
   imageWrapper: {
     backgroundColor: colors.imageBg,
     aspectRatio: 0.94,

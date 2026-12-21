@@ -1,10 +1,13 @@
 import { Action, combineReducers, configureStore, ThunkAction } from '@reduxjs/toolkit';
+import { setupListeners } from '@reduxjs/toolkit/query';
 
 // Core
 import cartReducer from './slices/cartSlice';
+import { productApi } from '@services/productApi';
 
 const rootReducer = combineReducers({
   cart: cartReducer,
+  [productApi.reducerPath]: productApi.reducer,
 });
 
 export type RootState = ReturnType<typeof rootReducer>;
@@ -14,9 +17,12 @@ export const setupStore = (preloadedState?: Partial<RootState>) =>
   configureStore({
     reducer: rootReducer,
     preloadedState,
+    middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(productApi.middleware),
   });
 
 export const store = setupStore();
+
+setupListeners(store.dispatch);
 
 export type AppStore = ReturnType<typeof setupStore>;
 export type AppDispatch = AppStore['dispatch'];

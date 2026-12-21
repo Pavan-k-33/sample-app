@@ -1,0 +1,361 @@
+{
+  "products": [
+    {
+      "id": "tiger-medium-red",
+      "title": "Tiger Medium Red",
+      "price": 250,
+      "currency": "AED",
+      "category": "men",
+      "thumbnail": "https://placehold.co/600x600/d62b2b/ffffff.png?text=Tiger%20Tee%0ARed",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "id": "red",
+          "name": "Red",
+          "hex": "#D62B2B",
+          "image": "https://placehold.co/600x600/d62b2b/ffffff.png?text=Tiger%20Tee%0ARed"
+        },
+        {
+          "id": "black",
+          "name": "Black",
+          "hex": "#222222",
+          "image": "https://placehold.co/600x600/222222/ffffff.png?text=Tiger%20Tee%0ABlack"
+        },
+        {
+          "id": "light-blue",
+          "name": "Light Blue",
+          "hex": "#BCD3D3",
+          "image": "https://placehold.co/600x600/bcd3d3/333333.png?text=Tiger%20Tee%0ALight%20Blue"
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "hex": "#FFFFFF",
+          "image": "https://placehold.co/600x600/ffffff/333333.png?text=Tiger%20Tee%0AWhite"
+        },
+        {
+          "id": "green",
+          "name": "Green",
+          "hex": "#0B4F47",
+          "image": "https://placehold.co/600x600/0b4f47/ffffff.png?text=Tiger%20Tee%0AGreen"
+        }
+      ],
+      "description": "Opt for a bold look with this T-shirt. With its iconic Tiger print on the chest, it is sure to turn heads. Pair it with jogging trousers and sneakers for a casual sportswear look.",
+      "highlights": [
+        "Short-sleeved T-shirt.",
+        "Round neck.",
+        "Tiger embroidered on the chest."
+      ],
+      "relatedProductIds": [
+        "tiger-medium-green",
+        "tiger-light-blue",
+        "tiger-medium-black",
+        "tiger-classic-grey"
+      ]
+    },
+    {
+      "id": "tiger-medium-green",
+      "title": "Tiger Medium Green",
+      "price": 250,
+      "currency": "AED",
+      "category": "men",
+      "thumbnail": "https://placehold.co/600x600/0b4f47/ffffff.png?text=Tiger%20Tee%0AGreen",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "id": "green",
+          "name": "Green",
+          "hex": "#0B4F47",
+          "image": "https://placehold.co/600x600/0b4f47/ffffff.png?text=Tiger%20Tee%0AGreen"
+        },
+        {
+          "id": "black",
+          "name": "Black",
+          "hex": "#222222",
+          "image": "https://placehold.co/600x600/222222/ffffff.png?text=Tiger%20Tee%0ABlack"
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "hex": "#FFFFFF",
+          "image": "https://placehold.co/600x600/ffffff/333333.png?text=Tiger%20Tee%0AWhite"
+        }
+      ],
+      "description": "Opt for a bold look with this T-shirt. With its iconic Tiger print on the chest, it is sure to turn heads. Pair it with jogging trousers and sneakers for a casual sportswear look.",
+      "highlights": [
+        "Short-sleeved T-shirt.",
+        "Round neck.",
+        "Tiger embroidered on the chest."
+      ],
+      "relatedProductIds": [
+        "tiger-medium-red",
+        "tiger-light-blue",
+        "tiger-medium-black",
+        "tiger-classic-grey"
+      ]
+    },
+    {
+      "id": "tiger-light-blue",
+      "title": "Tiger Light Blue",
+      "price": 230,
+      "currency": "AED",
+      "category": "women",
+      "thumbnail": "https://placehold.co/600x600/bcd3d3/333333.png?text=Tiger%20Tee%0ALight%20Blue",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        {
+          "id": "light-blue",
+          "name": "Light Blue",
+          "hex": "#BCD3D3",
+          "image": "https://placehold.co/600x600/bcd3d3/333333.png?text=Tiger%20Tee%0ALight%20Blue"
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "hex": "#FFFFFF",
+          "image": "https://placehold.co/600x600/ffffff/333333.png?text=Tiger%20Tee%0AWhite"
+        },
+        {
+          "id": "grey",
+          "name": "Grey",
+          "hex": "#B7B3BA",
+          "image": "https://placehold.co/600x600/b7b3ba/333333.png?text=Tiger%20Tee%0AGrey"
+        }
+      ],
+      "description": "Opt for a bold look with this T-shirt. With its iconic Tiger print on the chest, it is sure to turn heads. Pair it with jogging trousers and sneakers for a casual sportswear look.",
+      "highlights": [
+        "Short-sleeved T-shirt.",
+        "Round neck.",
+        "Tiger embroidered on the chest."
+      ],
+      "relatedProductIds": [
+        "tiger-medium-red",
+        "tiger-medium-green",
+        "tiger-medium-black",
+        "tiger-classic-grey"
+      ]
+    },
+    {
+      "id": "tiger-medium-black",
+      "title": "Tiger Medium Black",
+      "price": 250,
+      "currency": "AED",
+      "category": "men",
+      "thumbnail": "https://placehold.co/600x600/222222/ffffff.png?text=Tiger%20Tee%0ABlack",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        {
+          "id": "black",
+          "name": "Black",
+          "hex": "#222222",
+          "image": "https://placehold.co/600x600/222222/ffffff.png?text=Tiger%20Tee%0ABlack"
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "hex": "#D62B2B",
+          "image": "https://placehold.co/600x600/d62b2b/ffffff.png?text=Tiger%20Tee%0ARed"
+        },
+        {
+          "id": "green",
+          "name": "Green",
+          "hex": "#0B4F47",
+          "image": "https://placehold.co/600x600/0b4f47/ffffff.png?text=Tiger%20Tee%0AGreen"
+        }
+      ],
+      "description": "Opt for a bold look with this T-shirt. With its iconic Tiger print on the chest, it is sure to turn heads. Pair it with jogging trousers and sneakers for a casual sportswear look.",
+      "highlights": [
+        "Short-sleeved T-shirt.",
+        "Round neck.",
+        "Tiger embroidered on the chest."
+      ],
+      "relatedProductIds": [
+        "tiger-medium-red",
+        "tiger-medium-green",
+        "tiger-light-blue",
+        "tiger-classic-grey"
+      ]
+    },
+    {
+      "id": "tiger-classic-grey",
+      "title": "Tiger Classic Grey",
+      "price": 230,
+      "currency": "AED",
+      "category": "women",
+      "thumbnail": "https://placehold.co/600x600/b7b3ba/333333.png?text=Tiger%20Tee%0AGrey",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        {
+          "id": "grey",
+          "name": "Grey",
+          "hex": "#B7B3BA",
+          "image": "https://placehold.co/600x600/b7b3ba/333333.png?text=Tiger%20Tee%0AGrey"
+        },
+        {
+          "id": "black",
+          "name": "Black",
+          "hex": "#222222",
+          "image": "https://placehold.co/600x600/222222/ffffff.png?text=Tiger%20Tee%0ABlack"
+        },
+        {
+          "id": "light-blue",
+          "name": "Light Blue",
+          "hex": "#BCD3D3",
+          "image": "https://placehold.co/600x600/bcd3d3/333333.png?text=Tiger%20Tee%0ALight%20Blue"
+        }
+      ],
+      "description": "Opt for a bold look with this T-shirt. With its iconic Tiger print on the chest, it is sure to turn heads. Pair it with jogging trousers and sneakers for a casual sportswear look.",
+      "highlights": [
+        "Short-sleeved T-shirt.",
+        "Round neck.",
+        "Tiger embroidered on the chest."
+      ],
+      "relatedProductIds": [
+        "tiger-medium-red",
+        "tiger-medium-green",
+        "tiger-light-blue",
+        "tiger-medium-black"
+      ]
+    },
+    {
+      "id": "kids-tiger-tee",
+      "title": "Kids Tiger Tee",
+      "price": 140,
+      "currency": "AED",
+      "category": "kids",
+      "thumbnail": "https://placehold.co/600x600/f4c542/333333.png?text=Kids%20Tee",
+      "sizes": [
+        "4Y",
+        "6Y",
+        "8Y",
+        "10Y"
+      ],
+      "colors": [
+        {
+          "id": "yellow",
+          "name": "Yellow",
+          "hex": "#F4C542",
+          "image": "https://placehold.co/600x600/f4c542/333333.png?text=Kids%20Tee%0AYellow"
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "hex": "#FFFFFF",
+          "image": "https://placehold.co/600x600/ffffff/333333.png?text=Kids%20Tee%0AWhite"
+        }
+      ],
+      "description": "Soft cotton tee for kids with a playful tiger print on the front.",
+      "highlights": [
+        "100% cotton.",
+        "Round neck.",
+        "Machine washable."
+      ],
+      "relatedProductIds": [
+        "tiger-medium-red",
+        "tiger-light-blue",
+        "tiger-cap"
+      ]
+    },
+    {
+      "id": "tiger-runner",
+      "title": "Tiger Runner Sneakers",
+      "price": 520,
+      "currency": "AED",
+      "category": "ftw",
+      "thumbnail": "https://placehold.co/600x600/e9e9e9/333333.png?text=Sneakers",
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+      ],
+      "colors": [
+        {
+          "id": "white",
+          "name": "White",
+          "hex": "#E9E9E9",
+          "image": "https://placehold.co/600x600/e9e9e9/333333.png?text=Sneakers%0AWhite"
+        },
+        {
+          "id": "black",
+          "name": "Black",
+          "hex": "#222222",
+          "image": "https://placehold.co/600x600/222222/ffffff.png?text=Sneakers%0ABlack"
+        }
+      ],
+      "description": "Lightweight running sneakers with a cushioned sole and tiger logo on the side.",
+      "highlights": [
+        "Mesh upper.",
+        "Rubber sole.",
+        "Lace-up fastening."
+      ],
+      "relatedProductIds": [
+        "tiger-medium-red",
+        "tiger-medium-black",
+        "tiger-cap"
+      ]
+    },
+    {
+      "id": "tiger-cap",
+      "title": "Tiger Cap",
+      "price": 160,
+      "currency": "AED",
+      "category": "accessories",
+      "thumbnail": "https://placehold.co/600x600/2d2d2d/ffffff.png?text=Cap",
+      "sizes": [
+        "One Size"
+      ],
+      "colors": [
+        {
+          "id": "black",
+          "name": "Black",
+          "hex": "#2D2D2D",
+          "image": "https://placehold.co/600x600/2d2d2d/ffffff.png?text=Cap%0ABlack"
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "hex": "#D62B2B",
+          "image": "https://placehold.co/600x600/d62b2b/ffffff.png?text=Cap%0ARed"
+        }
+      ],
+      "description": "Cotton baseball cap with an embroidered tiger on the front.",
+      "highlights": [
+        "Adjustable strap.",
+        "100% cotton."
+      ],
+      "relatedProductIds": [
+        "tiger-medium-red",
+        "tiger-medium-black",
+        "tiger-runner"
+      ]
+    }
+  ]
+}

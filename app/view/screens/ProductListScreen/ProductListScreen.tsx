@@ -3,11 +3,12 @@ import { FlatList, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 // Core
-import { products as productList } from '../../../mocks/products';
+import { useGetProductsQuery } from '@services/productApi';
 
 // Components
 import Header from '@view/components/Header';
 import ProductCard from '@view/components/ProductCard';
+import StatusView from '@view/components/StatusView';
 
 // Types
 import { ShopScreenProps } from '@navigation/types';
@@ -20,6 +21,7 @@ type Props = ShopScreenProps<'ProductList'>;
 
 const ProductListScreen = ({ route, navigation }: Props) => {
   const { category, query } = route.params;
+  const { data: productList = [], isLoading, isError, refetch, isFetching } = useGetProductsQuery();
 
   const products = useMemo(() => {
     const search = query?.toLowerCase();
@@ -28,12 +30,20 @@ const ProductListScreen = ({ route, navigation }: Props) => {
       if (search && !item.title.toLowerCase().includes(search)) return false;
       return true;
     });
-  }, [category, query]);
+  }, [productList, category, query]);
 
   const heading = query ? `Results for "${query}"` : category?.toUpperCase();
 
   const openProduct = (item: ProductSummary) => {
     navigation.push('ProductDetails', { productId: item.id });
+  };
+
+  const renderEmpty = () => {
+    if (isLoading) return <StatusView loading />;
+    if (isError) {
+      return <StatusView message="Something went wrong while loading products." onRetry={refetch} />;
+    }
+    return <Text style={styles.empty}>No products found</Text>;
   };
 
   return (
@@ -53,7 +63,9 @@ const ProductListScreen = ({ route, navigation }: Props) => {
             </Text>
           </>
         }
-        ListEmptyComponent={<Text style={styles.empty}>No products found</Text>}
+        refreshing={isFetching && !isLoading}
+        onRefresh={refetch}
+        ListEmptyComponent={renderEmpty()}
         renderItem={({ item }) => (
           <ProductCard product={item} onPress={openProduct} showInfo style={styles.card} />
         )}
