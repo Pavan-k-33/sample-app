@@ -54,7 +54,7 @@ All product data comes from one remote json file:
 https://raw.githubusercontent.com/Pavan-k-33/sample-data/main/product.json
 ```
 
-A copy of the same file is kept in [`api/product.json`](./api/product.json) as the source. If you change it, push it to the `sample-data` repo too. The file has a `products` array, and each item is a full product:
+A copy of the same file is kept in [`api/product.json`](./api/product.json) as the source. If you change it, push it to the `sample-data` repo too. This copy is also bundled into the app (including EAS builds and updates): if the GitHub url can't be reached (offline, blocked network, 10s timeout, rate limit), the products are loaded from it instead. The file has a `products` array, and each item is a full product:
 
 ```json
 {
@@ -106,7 +106,7 @@ Everything goes through Redux Toolkit:
 
 ```
 App.tsx                    -> providers (redux, safe area) + navigator
-api/product.json           -> source copy of the remote product data
+api/product.json           -> source copy of the remote product data, bundled as offline fallback
 app/
   config/                  -> api urls, constants
   navigation/              -> bottom tabs (Shop, Account) + shop stack
