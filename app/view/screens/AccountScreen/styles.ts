@@ -117,4 +117,10 @@ export default StyleSheet.create({
     fontSize: 12,
     textAlign: 'center',
   },
+  appInfo: {
+    marginTop: spacing.lg,
+    fontSize: 11,
+    color: colors.textLight,
+    textAlign: 'center',
+  },
 });

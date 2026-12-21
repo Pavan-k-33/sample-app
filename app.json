@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "sample-app",
+    "name": "Sample App",
     "slug": "sample-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.sampleapp.shop",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -16,10 +20,24 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.sampleapp.shop"
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": ["expo-font", "expo-asset"],
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "1cd32286-e016-4ba2-bcae-d5c64d6280b2"
+      }
+    },
+    "owner": "pavank0303",
+    "updates": {
+      "url": "https://u.expo.dev/1cd32286-e016-4ba2-bcae-d5c64d6280b2"
     }
   }
 }

@@ -11,6 +11,9 @@ import { fetchCurrentUser } from '@store/slices/userSlice';
 // Components
 import StatusView from '@view/components/StatusView';
 
+// Utils
+import { getAppInfo } from '@utils/appInfo';
+
 // Types
 import { AccountScreenProps } from '@navigation/types';
 import { CharacterStatus } from '@app-types/user';
@@ -133,6 +136,8 @@ const AccountScreen = ({ navigation }: Props) => {
           <MenuRow icon="favorite-border" label="Wishlist" onPress={comingSoon} />
           <MenuRow icon="settings" label="Settings" onPress={comingSoon} />
         </View>
+
+        <Text style={styles.appInfo}>{getAppInfo()}</Text>
       </ScrollView>
     </SafeAreaView>
   );
