@@ -5,6 +5,8 @@ import { MaterialIcons } from '@expo/vector-icons';
 
 // Core
 import { DEFAULT_PRODUCT_ID, products } from '../../../mocks/products';
+import { useAppDispatch } from '@store/hooks';
+import { addToBag } from '@store/thunks/cartThunks';
 
 // Components
 import Header from '@view/components/Header';
@@ -27,6 +29,7 @@ import styles from './styles';
 type Props = ShopScreenProps<'ProductDetails'>;
 
 const ProductDetailsScreen = ({ route, navigation }: Props) => {
+  const dispatch = useAppDispatch();
   const productId = route.params?.productId ?? DEFAULT_PRODUCT_ID;
 
   const product = useMemo(() => products.find((item) => item.id === productId), [productId]);
@@ -54,7 +57,17 @@ const ProductDetailsScreen = ({ route, navigation }: Props) => {
 
     const onAddToBag = () => {
       if (!selectedSize) return;
-      Alert.alert('Added to bag', `${product.title} - ${selectedSize}, ${selectedColor?.name}`);
+      const added = dispatch(addToBag({ product, size: selectedSize, color: selectedColor }));
+
+      if (!added) {
+        Alert.alert('Limit reached', 'You can not add more of this item.');
+        return;
+      }
+
+      Alert.alert('Added to bag', `${product.title} - ${selectedSize}, ${selectedColor?.name}`, [
+        { text: 'Continue shopping', style: 'cancel' },
+        { text: 'View bag', onPress: () => navigation.navigate('Bag') },
+      ]);
     };
 
     const openProduct = (item: ProductSummary) => {

@@ -1,0 +1,116 @@
+import React from 'react';
+import { Alert, FlatList, Image, Pressable, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { MaterialIcons } from '@expo/vector-icons';
+
+// Core
+import { useAppDispatch, useAppSelector } from '@store/hooks';
+import { selectCartItems, selectCartTotal } from '@store/selectors';
+import { cartCleared, itemRemoved, quantityChanged } from '@store/slices/cartSlice';
+
+// Utils
+import { formatPrice } from '@utils/format';
+
+// Types
+import { ShopScreenProps } from '@navigation/types';
+import { CartItem } from '@app-types/cart';
+
+// Theme
+import { colors } from '@theme';
+import styles from './styles';
+
+type Props = ShopScreenProps<'Bag'>;
+
+const BagScreen = ({ navigation }: Props) => {
+  const dispatch = useAppDispatch();
+  const items = useAppSelector(selectCartItems);
+  const total = useAppSelector(selectCartTotal);
+  const currency = items[0]?.currency ?? 'AED';
+
+  const onCheckout = () => {
+    Alert.alert('Order placed', 'Thank you for shopping with us!');
+    dispatch(cartCleared());
+  };
+
+  const renderItem = ({ item }: { item: CartItem }) => (
+    <View style={styles.item}>
+      <Pressable onPress={() => navigation.push('ProductDetails', { productId: item.productId })}>
+        <Image source={{ uri: item.image }} style={styles.itemImage} />
+      </Pressable>
+      <View style={styles.itemInfo}>
+        <Text style={styles.itemTitle}>{item.title}</Text>
+        <Text style={styles.itemMeta}>
+          Size: {item.size}
+          {item.colorName ? `  |  Color: ${item.colorName}` : ''}
+        </Text>
+        <Text style={styles.itemPrice}>{formatPrice(item.price * item.quantity, item.currency)}</Text>
+
+        <View style={styles.qtyRow}>
+          <Pressable
+            style={styles.qtyButton}
+            onPress={() => dispatch(quantityChanged({ key: item.key, quantity: item.quantity - 1 }))}
+            disabled={item.quantity <= 1}
+            accessibilityLabel="Decrease quantity"
+          >
+            <MaterialIcons name="remove" size={16} color={colors.text} />
+          </Pressable>
+          <Text style={styles.qty}>{item.quantity}</Text>
+          <Pressable
+            style={styles.qtyButton}
+            onPress={() => dispatch(quantityChanged({ key: item.key, quantity: item.quantity + 1 }))}
+            accessibilityLabel="Increase quantity"
+          >
+            <MaterialIcons name="add" size={16} color={colors.text} />
+          </Pressable>
+        </View>
+      </View>
+      <Pressable
+        onPress={() => dispatch(itemRemoved(item.key))}
+        hitSlop={10}
+        accessibilityLabel="Remove item"
+      >
+        <MaterialIcons name="delete-outline" size={22} color={colors.textLight} />
+      </Pressable>
+    </View>
+  );
+
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      <View style={styles.header}>
+        <Pressable onPress={() => navigation.goBack()} hitSlop={10}>
+          <MaterialIcons name="arrow-back" size={24} color={colors.text} />
+        </Pressable>
+        <Text style={styles.headerTitle}>MY BAG</Text>
+        <View style={styles.headerSpacer} />
+      </View>
+
+      <FlatList
+        data={items}
+        keyExtractor={(item) => item.key}
+        renderItem={renderItem}
+        contentContainerStyle={styles.list}
+        ItemSeparatorComponent={() => <View style={styles.separator} />}
+        ListEmptyComponent={
+          <View style={styles.empty}>
+            <MaterialIcons name="shopping-bag" size={48} color={colors.border} />
+            <Text style={styles.emptyText}>Your bag is empty</Text>
+          </View>
+        }
+      />
+
+      {items.length > 0 && (
+        <View style={styles.footer}>
+          <View style={styles.totalRow}>
+            <Text style={styles.totalLabel}>Total</Text>
+            <Text style={styles.totalValue}>{formatPrice(total, currency)}</Text>
+          </View>
+          <Pressable style={styles.checkoutButton} onPress={onCheckout}>
+            <Text style={styles.checkoutText}>CHECKOUT</Text>
+          </Pressable>
+        </View>
+      )}
+    </SafeAreaView>
+  );
+};
+
+export default BagScreen;

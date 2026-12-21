@@ -6,6 +6,7 @@ import type { Category } from '@app-types/product';
 export type ShopStackParamList = {
   ProductDetails: { productId?: string } | undefined;
   ProductList: { category?: Category; query?: string };
+  Bag: undefined;
 };
 
 export type ShopScreenProps<T extends keyof ShopStackParamList> = NativeStackScreenProps<

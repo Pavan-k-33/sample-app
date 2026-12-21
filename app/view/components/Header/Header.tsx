@@ -4,6 +4,10 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
+// Core
+import { useAppSelector } from '@store/hooks';
+import { selectCartCount } from '@store/selectors';
+
 // Types
 import { ShopStackParamList } from '@navigation/types';
 import { Category } from '@app-types/product';
@@ -27,6 +31,7 @@ type Props = {
 
 const Header = ({ activeCategory, initialQuery = '' }: Props) => {
   const navigation = useNavigation<NativeStackNavigationProp<ShopStackParamList>>();
+  const cartCount = useAppSelector(selectCartCount);
   const [query, setQuery] = useState(initialQuery);
 
   const onSearch = () => {
@@ -42,9 +47,25 @@ const Header = ({ activeCategory, initialQuery = '' }: Props) => {
 
   return (
     <View style={styles.container}>
-      <Pressable onPress={() => navigation.popToTop()} hitSlop={8}>
-        <Text style={styles.logo}>LOGO</Text>
-      </Pressable>
+      <View style={styles.topRow}>
+        <Pressable onPress={() => navigation.popToTop()} hitSlop={8}>
+          <Text style={styles.logo}>LOGO</Text>
+        </Pressable>
+
+        <Pressable
+          style={styles.bagButton}
+          onPress={() => navigation.navigate('Bag')}
+          hitSlop={10}
+          accessibilityLabel="Open bag"
+        >
+          <MaterialIcons name="shopping-bag" size={24} color={colors.text} />
+          {cartCount > 0 && (
+            <View style={styles.badge}>
+              <Text style={styles.badgeText}>{cartCount > 99 ? '99+' : cartCount}</Text>
+            </View>
+          )}
+        </Pressable>
+      </View>
 
       <View style={styles.menu}>
         {CATEGORIES.map((item) => (

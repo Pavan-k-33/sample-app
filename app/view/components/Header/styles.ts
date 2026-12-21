@@ -9,6 +9,32 @@ export default StyleSheet.create({
     paddingTop: spacing.md,
     backgroundColor: colors.white,
   },
+  topRow: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  bagButton: {
+    position: 'absolute',
+    right: 0,
+    top: 0,
+  },
+  badge: {
+    position: 'absolute',
+    top: -6,
+    right: -8,
+    minWidth: 18,
+    height: 18,
+    paddingHorizontal: 4,
+    borderRadius: 9,
+    backgroundColor: colors.danger,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  badgeText: {
+    color: colors.white,
+    fontSize: 10,
+    fontWeight: '700',
+  },
   logo: {
     fontSize: 56,
     fontWeight: '900',
