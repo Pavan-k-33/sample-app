@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 
 // Theme
-import { colors, spacing } from '@theme';
+import { colors, spacing, TOUCH_SIZE } from '@theme';
 
 export default StyleSheet.create({
   row: {
@@ -16,11 +16,12 @@ export default StyleSheet.create({
     marginRight: spacing.xs,
   },
   size: {
-    minWidth: 32,
+    minWidth: TOUCH_SIZE,
+    minHeight: TOUCH_SIZE,
     paddingHorizontal: 6,
-    paddingVertical: 2,
     marginRight: spacing.xs,
     alignItems: 'center',
+    justifyContent: 'center',
     borderBottomWidth: 2,
     borderBottomColor: 'transparent',
   },

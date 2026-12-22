@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 // Theme
+import { pressedStyle } from '@theme';
 import styles from './styles';
 
 type Props = {
@@ -19,7 +20,7 @@ const SizePicker = ({ sizes, selected, onSelect }: Props) => (
         <Pressable
           key={size}
           onPress={() => onSelect(size)}
-          style={[styles.size, isSelected && styles.sizeSelected]}
+          style={({ pressed }) => [styles.size, isSelected && styles.sizeSelected, pressed && pressedStyle]}
           accessibilityRole="button"
           accessibilityState={{ selected: isSelected }}
         >

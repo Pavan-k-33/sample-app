@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 
 // Theme
-import { colors, spacing } from '@theme';
+import { colors, spacing, TOUCH_SIZE } from '@theme';
 
 export default StyleSheet.create({
   safeArea: {
@@ -12,8 +12,8 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.xs,
+    paddingVertical: spacing.xs,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
   },
@@ -23,7 +23,13 @@ export default StyleSheet.create({
     color: colors.text,
   },
   headerSpacer: {
-    width: 24,
+    width: TOUCH_SIZE,
+  },
+  iconButton: {
+    width: TOUCH_SIZE,
+    height: TOUCH_SIZE,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   list: {
     padding: spacing.md,
@@ -63,15 +69,18 @@ export default StyleSheet.create({
     marginTop: spacing.sm,
   },
   qtyButton: {
-    width: 28,
-    height: 28,
+    width: TOUCH_SIZE,
+    height: TOUCH_SIZE,
     borderWidth: 1,
     borderColor: colors.border,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  qtyButtonDisabled: {
+    opacity: 0.4,
+  },
   qty: {
-    width: 32,
+    width: 40,
     textAlign: 'center',
     color: colors.text,
   },
@@ -109,7 +118,7 @@ export default StyleSheet.create({
     color: colors.text,
   },
   checkoutButton: {
-    height: 44,
+    height: TOUCH_SIZE,
     backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
