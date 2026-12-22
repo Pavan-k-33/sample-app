@@ -61,7 +61,9 @@ const Header = ({ activeCategory, initialQuery = '' }: Props) => {
           <MaterialIcons name="shopping-bag" size={24} color={colors.text} />
           {cartCount > 0 && (
             <View style={styles.badge}>
-              <Text style={styles.badgeText}>{cartCount > 99 ? '99+' : cartCount}</Text>
+              <Text style={styles.badgeText} testID="bag-count">
+                {cartCount > 99 ? '99+' : cartCount}
+              </Text>
             </View>
           )}
         </Pressable>

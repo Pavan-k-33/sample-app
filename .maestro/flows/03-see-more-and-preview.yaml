@@ -1,0 +1,22 @@
+# Image preview, color change and "see more products"
+appId: com.sampleapp.shop
+---
+- launchApp
+- extendedWaitUntil:
+    visible: 'Tiger Medium Red'
+    timeout: 15000
+- tapOn:
+    label: 'Open image preview'
+- assertVisible:
+    label: 'Close preview'
+- tapOn:
+    label: 'Close preview'
+- tapOn:
+    label: 'Green'
+- assertVisible: 'Colors:.*Green'
+- scrollUntilVisible:
+    element: 'SEE MORE PRODUCTS'
+- tapOn:
+    label: 'Tiger Classic Grey'
+- assertVisible: 'Tiger Classic Grey'
+- assertVisible: 'AED 230'
