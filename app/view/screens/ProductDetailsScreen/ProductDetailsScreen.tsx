@@ -21,7 +21,7 @@ import { ShopScreenProps } from '@navigation/types';
 import { Product, ProductSummary } from '@app-types/product';
 
 // Theme
-import { colors } from '@theme';
+import { colors, pressedStyle } from '@theme';
 import styles from './styles';
 
 type Props = ShopScreenProps<'ProductDetails'>;
@@ -64,7 +64,7 @@ const ProductDetailsScreen = ({ route, navigation }: Props) => {
     return (
       <View style={styles.body}>
         <Pressable
-          style={styles.imageWrapper}
+          style={({ pressed }) => [styles.imageWrapper, pressed && pressedStyle]}
           onPress={() => setPreviewVisible(true)}
           accessibilityLabel="Open image preview"
         >
@@ -88,7 +88,11 @@ const ProductDetailsScreen = ({ route, navigation }: Props) => {
         </View>
 
         <Pressable
-          style={[styles.addButton, !selectedSize && styles.addButtonDisabled]}
+          style={({ pressed }) => [
+            styles.addButton,
+            !selectedSize && styles.addButtonDisabled,
+            pressed && pressedStyle,
+          ]}
           onPress={onAddToBag}
           disabled={!selectedSize}
         >
@@ -112,11 +116,11 @@ const ProductDetailsScreen = ({ route, navigation }: Props) => {
             <View style={styles.divider} />
 
             <Text style={styles.sectionTitle}>SEE MORE PRODUCTS</Text>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+            <View style={styles.relatedRow}>
               {relatedProducts.map((item) => (
                 <ProductCard key={item.id} product={item} onPress={openProduct} style={styles.relatedItem} />
               ))}
-            </ScrollView>
+            </View>
           </>
         )}
 

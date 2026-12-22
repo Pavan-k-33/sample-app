@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 
 // Theme
-import { colors, spacing } from '@theme';
+import { colors, spacing, TOUCH_SIZE } from '@theme';
 
 export default StyleSheet.create({
   container: {
@@ -19,7 +19,13 @@ export default StyleSheet.create({
   menu: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: spacing.lg,
+    marginTop: spacing.sm,
+  },
+  menuButton: {
+    minWidth: TOUCH_SIZE,
+    minHeight: TOUCH_SIZE,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   menuItem: {
     fontSize: 14,
@@ -33,9 +39,9 @@ export default StyleSheet.create({
   searchBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: spacing.sm,
-    paddingHorizontal: spacing.sm,
-    height: 32,
+    marginTop: spacing.xs,
+    paddingLeft: spacing.sm,
+    height: TOUCH_SIZE,
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: 4,
@@ -45,5 +51,11 @@ export default StyleSheet.create({
     fontSize: 12,
     paddingVertical: 0,
     color: colors.text,
+  },
+  searchButton: {
+    width: TOUCH_SIZE,
+    height: TOUCH_SIZE,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

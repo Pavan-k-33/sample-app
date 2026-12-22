@@ -16,6 +16,8 @@
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "^58.0.4",
     "prettier": "^3.10.3",
     "typescript": "~6.0.3"
   },
@@ -24,8 +26,10 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
+    "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit",
-    "format": "prettier --write \"app/**/*.{ts,tsx}\" App.tsx index.ts"
+    "format": "prettier --write \"app/**/*.{ts,tsx}\" App.tsx index.ts",
+    "format:check": "prettier --check \"app/**/*.{ts,tsx}\" App.tsx index.ts"
   },
   "private": true
 }

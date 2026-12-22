@@ -5,6 +5,7 @@ import { Pressable, Text, View } from 'react-native';
 import { ProductColor } from '@app-types/product';
 
 // Theme
+import { pressedStyle } from '@theme';
 import styles from './styles';
 
 type Props = {
@@ -26,11 +27,14 @@ const ColorPicker = ({ options, selectedId, onSelect }: Props) => {
           <Pressable
             key={color.id}
             onPress={() => onSelect(color)}
-            style={[styles.swatchWrapper, color.id === selectedId && styles.swatchWrapperActive]}
+            style={({ pressed }) => [styles.swatchButton, pressed && pressedStyle]}
             accessibilityLabel={color.name}
             accessibilityRole="button"
+            accessibilityState={{ selected: color.id === selectedId }}
           >
-            <View style={[styles.swatch, { backgroundColor: color.hex }]} />
+            <View style={[styles.swatchRing, color.id === selectedId && styles.swatchRingActive]}>
+              <View style={[styles.swatch, { backgroundColor: color.hex }]} />
+            </View>
           </Pressable>
         ))}
       </View>
