@@ -6,7 +6,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 // Core
 import { useAppDispatch, useAppSelector } from '@store/hooks';
 import { selectCartItems, selectCartTotal } from '@store/selectors';
-import { cartCleared, itemRemoved, quantityChanged } from '@store/slices/cartSlice';
+import { cartCleared, itemRemoved, MAX_QUANTITY, quantityChanged } from '@store/slices/cartSlice';
 
 // Utils
 import { formatPrice } from '@utils/format';
@@ -16,7 +16,7 @@ import { ShopScreenProps } from '@navigation/types';
 import { CartItem } from '@app-types/cart';
 
 // Theme
-import { colors } from '@theme';
+import { colors, pressedStyle } from '@theme';
 import styles from './styles';
 
 type Props = ShopScreenProps<'Bag'>;
@@ -34,7 +34,10 @@ const BagScreen = ({ navigation }: Props) => {
 
   const renderItem = ({ item }: { item: CartItem }) => (
     <View style={styles.item}>
-      <Pressable onPress={() => navigation.push('ProductDetails', { productId: item.productId })}>
+      <Pressable
+        onPress={() => navigation.push('ProductDetails', { productId: item.productId })}
+        style={({ pressed }) => pressed && pressedStyle}
+      >
         <Image source={{ uri: item.image }} style={styles.itemImage} />
       </Pressable>
       <View style={styles.itemInfo}>
@@ -47,7 +50,11 @@ const BagScreen = ({ navigation }: Props) => {
 
         <View style={styles.qtyRow}>
           <Pressable
-            style={styles.qtyButton}
+            style={({ pressed }) => [
+              styles.qtyButton,
+              item.quantity <= 1 && styles.qtyButtonDisabled,
+              pressed && pressedStyle,
+            ]}
             onPress={() => dispatch(quantityChanged({ key: item.key, quantity: item.quantity - 1 }))}
             disabled={item.quantity <= 1}
             accessibilityLabel="Decrease quantity"
@@ -56,8 +63,13 @@ const BagScreen = ({ navigation }: Props) => {
           </Pressable>
           <Text style={styles.qty}>{item.quantity}</Text>
           <Pressable
-            style={styles.qtyButton}
+            style={({ pressed }) => [
+              styles.qtyButton,
+              item.quantity >= MAX_QUANTITY && styles.qtyButtonDisabled,
+              pressed && pressedStyle,
+            ]}
             onPress={() => dispatch(quantityChanged({ key: item.key, quantity: item.quantity + 1 }))}
+            disabled={item.quantity >= MAX_QUANTITY}
             accessibilityLabel="Increase quantity"
           >
             <MaterialIcons name="add" size={16} color={colors.text} />
@@ -66,7 +78,7 @@ const BagScreen = ({ navigation }: Props) => {
       </View>
       <Pressable
         onPress={() => dispatch(itemRemoved(item.key))}
-        hitSlop={10}
+        style={({ pressed }) => [styles.iconButton, pressed && pressedStyle]}
         accessibilityLabel="Remove item"
       >
         <MaterialIcons name="delete-outline" size={22} color={colors.textLight} />
@@ -75,9 +87,14 @@ const BagScreen = ({ navigation }: Props) => {
   );
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    // bottom inset is already handled by the tab bar
+    <SafeAreaView style={styles.safeArea} edges={['top']}>
       <View style={styles.header}>
-        <Pressable onPress={() => navigation.goBack()} hitSlop={10}>
+        <Pressable
+          onPress={() => navigation.goBack()}
+          style={({ pressed }) => [styles.iconButton, pressed && pressedStyle]}
+          accessibilityLabel="Go back"
+        >
           <MaterialIcons name="arrow-back" size={24} color={colors.text} />
         </Pressable>
         <Text style={styles.headerTitle}>MY BAG</Text>
@@ -104,7 +121,10 @@ const BagScreen = ({ navigation }: Props) => {
             <Text style={styles.totalLabel}>Total</Text>
             <Text style={styles.totalValue}>{formatPrice(total, currency)}</Text>
           </View>
-          <Pressable style={styles.checkoutButton} onPress={onCheckout}>
+          <Pressable
+            style={({ pressed }) => [styles.checkoutButton, pressed && pressedStyle]}
+            onPress={onCheckout}
+          >
             <Text style={styles.checkoutText}>CHECKOUT</Text>
           </Pressable>
         </View>

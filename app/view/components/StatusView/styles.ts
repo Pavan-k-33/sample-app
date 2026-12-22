@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 
 // Theme
-import { colors, spacing } from '@theme';
+import { colors, spacing, TOUCH_SIZE } from '@theme';
 
 export default StyleSheet.create({
   container: {
@@ -17,8 +17,9 @@ export default StyleSheet.create({
   },
   button: {
     marginTop: spacing.md,
+    minHeight: TOUCH_SIZE,
     paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.sm + 2,
+    justifyContent: 'center',
     borderWidth: 1,
     borderColor: colors.primary,
     borderRadius: 3,

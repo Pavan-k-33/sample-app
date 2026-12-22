@@ -8,6 +8,7 @@ import { formatPrice } from '@utils/format';
 import { ProductSummary } from '@app-types/product';
 
 // Theme
+import { pressedStyle } from '@theme';
 import styles from './styles';
 
 type Props = {
@@ -18,7 +19,11 @@ type Props = {
 };
 
 const ProductCard = ({ product, onPress, showInfo = false, style }: Props) => (
-  <Pressable onPress={() => onPress(product)} style={style} accessibilityLabel={product.title}>
+  <Pressable
+    onPress={() => onPress(product)}
+    style={({ pressed }) => [style, pressed && pressedStyle]}
+    accessibilityLabel={product.title}
+  >
     <View style={styles.imageWrapper}>
       <Image source={{ uri: product.thumbnail }} style={styles.image} />
     </View>

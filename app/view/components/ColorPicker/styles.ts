@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 
 // Theme
-import { colors, spacing } from '@theme';
+import { colors, spacing, TOUCH_SIZE } from '@theme';
 
 export default StyleSheet.create({
   label: {
@@ -17,15 +17,22 @@ export default StyleSheet.create({
   row: {
     flexDirection: 'row',
     flexWrap: 'wrap',
+    marginLeft: -5,
   },
-  swatchWrapper: {
+  // the button is 44x44, the ring and swatch inside keep the design size
+  swatchButton: {
+    width: TOUCH_SIZE,
+    height: TOUCH_SIZE,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  swatchRing: {
     padding: 2,
-    marginRight: 6,
     borderWidth: 1,
     borderColor: 'transparent',
     borderRadius: 3,
   },
-  swatchWrapperActive: {
+  swatchRingActive: {
     borderColor: colors.primary,
   },
   swatch: {
