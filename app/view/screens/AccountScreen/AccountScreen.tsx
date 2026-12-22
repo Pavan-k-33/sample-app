@@ -53,7 +53,7 @@ const AccountScreen = () => {
 
   if (!profile) {
     return (
-      <SafeAreaView style={styles.centered}>
+      <SafeAreaView style={styles.centered} edges={['top']}>
         {status === 'failed' ? (
           <StatusView message={error ?? 'Could not load your account.'} onRetry={loadUser} />
         ) : (

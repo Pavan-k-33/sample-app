@@ -87,7 +87,8 @@ const BagScreen = ({ navigation }: Props) => {
   );
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    // bottom inset is already handled by the tab bar
+    <SafeAreaView style={styles.safeArea} edges={['top']}>
       <View style={styles.header}>
         <Pressable
           onPress={() => navigation.goBack()}
