@@ -77,4 +77,30 @@ describe('ProductListScreen', () => {
 
     expect(await screen.findByText('SEE MORE PRODUCTS')).toBeOnTheScreen();
   });
+
+  it('does nothing when the logo is pressed on the first screen', async () => {
+    const errorSpy = jest.spyOn(console, 'error');
+    await openApp();
+
+    await fireEvent.press(screen.getByText('LOGO'));
+
+    const messages = errorSpy.mock.calls.map(([message]) => String(message));
+    expect(messages).not.toContainEqual(expect.stringContaining('POP_TO_TOP'));
+    expect(screen.getByText('Tiger Medium Red')).toBeOnTheScreen();
+  });
+
+  it('replaces the list when switching category instead of stacking screens', async () => {
+    await openApp();
+    await fireEvent.press(screen.getByText('WOMEN'));
+    await screen.findByRole('header', { name: 'WOMEN' });
+
+    await fireEvent.press(screen.getByText('MEN'));
+    await screen.findByRole('header', { name: 'MEN' });
+    await search('tiger');
+    await screen.findByRole('header', { name: 'Results for "tiger"' });
+
+    // screens below in the stack stay mounted but hidden, so include them
+    const lists = screen.queryAllByRole('header', { includeHiddenElements: true });
+    expect(lists).toHaveLength(1);
+  });
 });
