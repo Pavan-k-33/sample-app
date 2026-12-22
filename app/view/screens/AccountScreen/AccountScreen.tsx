@@ -1,25 +1,22 @@
 import React, { useCallback, useEffect } from 'react';
-import { Alert, Image, Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
+import { Image, RefreshControl, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
 
 // Core
 import { useAppDispatch, useAppSelector } from '@store/hooks';
-import { selectCartCount, selectUser } from '@store/selectors';
+import { selectUser } from '@store/selectors';
 import { fetchCurrentUser } from '@store/slices/userSlice';
 
 // Components
 import StatusView from '@view/components/StatusView';
 
 // Types
-import { AccountScreenProps } from '@navigation/types';
 import { CharacterStatus } from '@app-types/user';
 
 // Theme
 import { colors } from '@theme';
 import styles from './styles';
-
-type Props = AccountScreenProps;
 
 const STATUS_COLORS: Record<CharacterStatus, string> = {
   Alive: '#3BA55C',
@@ -39,32 +36,12 @@ const InfoRow = ({ icon, label, value }: { icon: IconName; label: string; value:
   </View>
 );
 
-const MenuRow = ({
-  icon,
-  label,
-  badge,
-  onPress,
-}: {
-  icon: IconName;
-  label: string;
-  badge?: number;
-  onPress: () => void;
-}) => (
-  <Pressable style={styles.menuRow} onPress={onPress}>
-    <MaterialIcons name={icon} size={20} color={colors.text} />
-    <Text style={styles.menuLabel}>{label}</Text>
-    {badge ? <Text style={styles.menuBadge}>{badge}</Text> : null}
-    <MaterialIcons name="chevron-right" size={22} color={colors.textLight} />
-  </Pressable>
-);
-
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
-const AccountScreen = ({ navigation }: Props) => {
+const AccountScreen = () => {
   const dispatch = useAppDispatch();
   const { profile, status, error } = useAppSelector(selectUser);
-  const cartCount = useAppSelector(selectCartCount);
 
   const loadUser = useCallback(() => {
     dispatch(fetchCurrentUser());
@@ -73,8 +50,6 @@ const AccountScreen = ({ navigation }: Props) => {
   useEffect(() => {
     if (status === 'idle') loadUser();
   }, [status, loadUser]);
-
-  const comingSoon = () => Alert.alert('Coming soon', 'This section is not available yet.');
 
   if (!profile) {
     return (
@@ -113,19 +88,6 @@ const AccountScreen = ({ navigation }: Props) => {
           <InfoRow icon="badge" label="Customer ID" value={`#${String(profile.id).padStart(6, '0')}`} />
           <InfoRow icon="person-outline" label="Gender" value={profile.gender} />
         </View>
-
-        {/* <Text style={styles.sectionTitle}>SHOPPING</Text>
-        <View style={styles.card}>
-          <MenuRow
-            icon="shopping-bag"
-            label="My bag"
-            badge={cartCount}
-            onPress={() => navigation.navigate('Shop', { screen: 'Bag' })}
-          />
-          <MenuRow icon="receipt-long" label="Orders" onPress={comingSoon} />
-          <MenuRow icon="favorite-border" label="Wishlist" onPress={comingSoon} />
-          <MenuRow icon="settings" label="Settings" onPress={comingSoon} />
-        </View> */}
       </ScrollView>
     </SafeAreaView>
   );
