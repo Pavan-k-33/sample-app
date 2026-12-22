@@ -112,16 +112,9 @@ const AccountScreen = ({ navigation }: Props) => {
         <View style={styles.card}>
           <InfoRow icon="badge" label="Customer ID" value={`#${String(profile.id).padStart(6, '0')}`} />
           <InfoRow icon="person-outline" label="Gender" value={profile.gender} />
-          <InfoRow
-            icon="pets"
-            label="Species"
-            value={profile.type ? `${profile.species} (${profile.type})` : profile.species}
-          />
-          <InfoRow icon="public" label="Origin" value={profile.origin.name} />
-          <InfoRow icon="place" label="Location" value={profile.location.name} />
         </View>
 
-        <Text style={styles.sectionTitle}>SHOPPING</Text>
+        {/* <Text style={styles.sectionTitle}>SHOPPING</Text>
         <View style={styles.card}>
           <MenuRow
             icon="shopping-bag"
@@ -132,7 +125,7 @@ const AccountScreen = ({ navigation }: Props) => {
           <MenuRow icon="receipt-long" label="Orders" onPress={comingSoon} />
           <MenuRow icon="favorite-border" label="Wishlist" onPress={comingSoon} />
           <MenuRow icon="settings" label="Settings" onPress={comingSoon} />
-        </View>
+        </View> */}
       </ScrollView>
     </SafeAreaView>
   );
