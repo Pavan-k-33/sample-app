@@ -69,9 +69,8 @@ const Header = ({ activeCategory, initialQuery = '' }: Props) => {
         </Pressable>
 
         <Pressable
-          style={styles.bagButton}
+          style={({ pressed }) => [styles.bagButton, pressed && pressedStyle]}
           onPress={() => navigation.navigate('Bag')}
-          hitSlop={10}
           accessibilityLabel="Open bag"
         >
           <MaterialIcons name="shopping-bag" size={24} color={colors.text} />

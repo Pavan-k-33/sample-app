@@ -24,10 +24,14 @@ Then press `i` for iOS, `a` for Android, or scan the QR code with Expo Go.
 Other scripts:
 
 ```bash
-npm run typecheck   # tsc --noEmit
-npm run format      # prettier
-npm test            # jest: unit, component and functional tests
+npm run lint          # eslint (expo config), fails on any warning
+npm run typecheck     # tsc --noEmit
+npm run format        # prettier
+npm run format:check  # prettier, without writing
+npm test              # jest: unit, component and functional tests
 ```
+
+The same checks run on GitHub Actions for every push to `main` and every pull request (`.github/workflows/ci.yml`).
 
 ## Testing
 
@@ -41,15 +45,17 @@ iOS and Android builds are made with EAS Build, and JS changes go out over the a
 
 | Element | What it does |
 | --- | --- |
-| LOGO | Goes back to the first screen in the stack |
+| LOGO | Goes back to the first screen in the stack (does nothing when you're already there) |
 | Bag icon | Opens the bag. The badge shows the item count |
-| Categories | Open the product list filtered by that category |
+| Categories | Open the product list filtered by that category. On the list screen, switching category or searching again replaces the list instead of stacking a new one |
 | Search | Searches product titles (press enter or the search icon) |
 | Product image | Opens a fullscreen preview. The image changes with the selected color |
 | Available sizes | Pick a size. You can't add to bag until a size is picked |
 | Colors | Switches the color and the image |
 | Add to bag button | Adds the item to the bag. The same product, size and color goes into one line |
-| See more products | Opens that product's details |
+| See more products | Opens that product's details. The cards wrap to a new line on small screens |
+
+Every button is at least 44x44pt (`TOUCH_SIZE` in `app/theme`) and dims while pressed (`pressedStyle`). In the bag, + is disabled at the max quantity (10) and − at 1.
 
 ## API
 
