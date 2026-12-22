@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 
 // Theme
-import { colors } from '@theme';
+import { colors, TOUCH_SIZE } from '@theme';
 
 export default StyleSheet.create({
   container: {
@@ -15,6 +15,10 @@ export default StyleSheet.create({
   },
   closeButton: {
     position: 'absolute',
-    right: 16,
+    right: 8,
+    width: TOUCH_SIZE,
+    height: TOUCH_SIZE,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 // Core
@@ -13,7 +13,7 @@ import { ShopStackParamList } from '@navigation/types';
 import { Category } from '@app-types/product';
 
 // Theme
-import { colors } from '@theme';
+import { colors, pressedStyle } from '@theme';
 import styles from './styles';
 
 const CATEGORIES: { key: Category; label: string }[] = [
@@ -32,23 +32,39 @@ type Props = {
 const Header = ({ activeCategory, initialQuery = '' }: Props) => {
   const navigation = useNavigation<NativeStackNavigationProp<ShopStackParamList>>();
   const cartCount = useAppSelector(selectCartCount);
+  const route = useRoute();
   const [query, setQuery] = useState(initialQuery);
+
+  // reuse the list screen when we're already on it, so switching categories
+  // or searching again doesn't stack up list screens
+  const openList = (params: ShopStackParamList['ProductList']) => {
+    if (route.name === 'ProductList') {
+      navigation.replace('ProductList', params);
+    } else {
+      navigation.push('ProductList', params);
+    }
+  };
 
   const onSearch = () => {
     const text = query.trim();
     if (!text) return;
-    navigation.push('ProductList', { query: text });
+    openList({ query: text });
   };
 
   const onCategoryPress = (category: Category) => {
     if (category === activeCategory) return;
-    navigation.push('ProductList', { category });
+    openList({ category });
+  };
+
+  // on the first screen there is nothing to pop
+  const goHome = () => {
+    if (navigation.getState().index > 0) navigation.popToTop();
   };
 
   return (
     <View style={styles.container}>
       <View style={styles.topRow}>
-        <Pressable onPress={() => navigation.popToTop()} hitSlop={8}>
+        <Pressable onPress={goHome} style={({ pressed }) => pressed && pressedStyle}>
           <Text style={styles.logo}>LOGO</Text>
         </Pressable>
 
@@ -69,7 +85,11 @@ const Header = ({ activeCategory, initialQuery = '' }: Props) => {
 
       <View style={styles.menu}>
         {CATEGORIES.map((item) => (
-          <Pressable key={item.key} onPress={() => onCategoryPress(item.key)} hitSlop={6}>
+          <Pressable
+            key={item.key}
+            onPress={() => onCategoryPress(item.key)}
+            style={({ pressed }) => [styles.menuButton, pressed && pressedStyle]}
+          >
             <Text style={[styles.menuItem, item.key === activeCategory && styles.menuItemActive]}>
               {item.label}
             </Text>
@@ -88,7 +108,11 @@ const Header = ({ activeCategory, initialQuery = '' }: Props) => {
           onSubmitEditing={onSearch}
           autoCorrect={false}
         />
-        <Pressable onPress={onSearch} hitSlop={8}>
+        <Pressable
+          onPress={onSearch}
+          style={({ pressed }) => [styles.searchButton, pressed && pressedStyle]}
+          accessibilityLabel="Search"
+        >
           <MaterialIcons name="search" size={20} color={colors.textLight} />
         </Pressable>
       </View>

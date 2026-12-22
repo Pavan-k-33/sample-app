@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 
 // Theme
-import { colors, spacing } from '@theme';
+import { colors, spacing, TOUCH_SIZE } from '@theme';
 
 export default StyleSheet.create({
   safeArea: {
@@ -50,7 +50,7 @@ export default StyleSheet.create({
     marginTop: spacing.lg,
   },
   addButton: {
-    height: 42,
+    height: TOUCH_SIZE,
     marginTop: spacing.lg,
     borderRadius: 3,
     backgroundColor: colors.primary,
@@ -90,8 +90,13 @@ export default StyleSheet.create({
     backgroundColor: colors.border,
     marginTop: spacing.lg,
   },
+  // wraps to the next line instead of running off small screens
+  relatedRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.md,
+  },
   relatedItem: {
     width: 70,
-    marginRight: 24,
   },
 });

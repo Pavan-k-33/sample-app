@@ -4,7 +4,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // Theme
-import { colors } from '@theme';
+import { colors, pressedStyle } from '@theme';
 import styles from './styles';
 
 type Props = {
@@ -22,8 +22,7 @@ const ImagePreviewModal = ({ visible, uri, onClose }: Props) => {
         {uri ? <Image source={{ uri }} style={styles.image} resizeMode="contain" /> : null}
         <Pressable
           onPress={onClose}
-          style={[styles.closeButton, { top: insets.top + 12 }]}
-          hitSlop={10}
+          style={({ pressed }) => [styles.closeButton, { top: insets.top + 4 }, pressed && pressedStyle]}
           accessibilityLabel="Close preview"
         >
           <MaterialIcons name="close" size={28} color={colors.black} />
