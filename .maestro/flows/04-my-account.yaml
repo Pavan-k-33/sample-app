@@ -1,0 +1,12 @@
+# My account loads the user from the Rick and Morty api
+appId: com.sampleapp.shop
+---
+- launchApp
+- tapOn: 'My Account'
+- extendedWaitUntil:
+    visible: 'Rick Sanchez'
+    timeout: 15000
+- assertVisible: 'Alive - Human'
+- assertVisible: '#000001'
+- assertVisible: 'Male'
+- assertNotVisible: 'SHOPPING'

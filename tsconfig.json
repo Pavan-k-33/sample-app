@@ -11,7 +11,9 @@
       "@app-types/*": ["./app/types/*"],
       "@utils/*": ["./app/utils/*"],
       "@config": ["./app/config"],
-      "@theme": ["./app/theme"]
-    }
+      "@theme": ["./app/theme"],
+      "@test/*": ["./test/*"]
+    },
+    "types": ["jest"]
   }
 }

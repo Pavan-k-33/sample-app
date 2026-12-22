@@ -88,7 +88,12 @@ const ProductDetailsScreen = ({ route, navigation }: Props) => {
           onPress={() => setPreviewVisible(true)}
           accessibilityLabel="Open image preview"
         >
-          <Image source={{ uri: mainImage }} style={styles.image} resizeMode="contain" />
+          <Image
+            testID="product-image"
+            source={{ uri: mainImage }}
+            style={styles.image}
+            resizeMode="contain"
+          />
           <MaterialIcons name="fullscreen" size={26} color={colors.black} style={styles.expandIcon} />
         </Pressable>
 

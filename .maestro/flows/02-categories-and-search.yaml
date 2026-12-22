@@ -1,0 +1,19 @@
+# Header: category menu, search and logo
+appId: com.sampleapp.shop
+---
+- launchApp
+- extendedWaitUntil:
+    visible: 'Tiger Medium Red'
+    timeout: 15000
+- tapOn: 'ACCESSORIES'
+- assertVisible: 'Tiger Cap'
+- assertNotVisible: 'Tiger Runner Sneakers'
+- tapOn: 'SEARCH'
+- inputText: 'runner'
+- pressKey: Enter
+- assertVisible: 'Results for "runner"'
+- assertVisible: 'Tiger Runner Sneakers'
+- tapOn: 'Tiger Runner Sneakers'
+- assertVisible: 'Lightweight running sneakers.*'
+- tapOn: 'LOGO'
+- assertVisible: 'Tiger Medium Red'

@@ -1,0 +1,26 @@
+# Product details: pick size + color, add to bag, check the bag
+appId: com.sampleapp.shop
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: 'Tiger Medium Red'
+    timeout: 15000
+- assertVisible: 'AED 250'
+- assertVisible: 'SELECT A SIZE'
+- tapOn: 'M'
+- tapOn:
+    label: 'Black'
+- assertVisible: 'ADD TO BAG'
+- tapOn: 'ADD TO BAG'
+- assertVisible: 'Added to bag'
+- tapOn: 'View bag'
+- assertVisible: 'MY BAG'
+- assertVisible: 'Size: M  |  Color: Black'
+- tapOn:
+    label: 'Increase quantity'
+- assertVisible: 'AED 500'
+- tapOn: 'CHECKOUT'
+- assertVisible: 'Order placed'
+- tapOn: 'OK'
+- assertVisible: 'Your bag is empty'

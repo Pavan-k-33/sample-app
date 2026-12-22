@@ -26,7 +26,12 @@ Other scripts:
 ```bash
 npm run typecheck   # tsc --noEmit
 npm run format      # prettier
+npm test            # jest: unit, component and functional tests
 ```
+
+## Testing
+
+Unit tests for the store, thunks, API and utils, component tests for the small components, and functional tests that run the whole app (real store and navigation, only `fetch` mocked). There are also Maestro flows for end-to-end runs on a build. The approach, how to run everything and the full list of test scenarios are in [TESTING.md](./TESTING.md).
 
 ## Deployment
 
@@ -106,6 +111,9 @@ Everything goes through Redux Toolkit:
 
 ```
 App.tsx                    -> providers (redux, safe area) + navigator
+jest.setup.ts              -> jest setup (safe area mock, cleanup)
+test/                      -> test helpers: fixtures, fetch mock, render with store
+.maestro/                  -> end-to-end flows
 api/product.json           -> source copy of the remote product data, bundled as offline fallback
 app/
   config/                  -> api urls, constants
@@ -140,6 +148,7 @@ Path aliases are set in `tsconfig.json` (Expo's Metro reads them, so no babel pl
 | `@utils/*` | `app/utils/*` |
 | `@config` | `app/config` |
 | `@theme` | `app/theme` |
+| `@test/*` | `test/*` (tests only) |
 
 ```ts
 import ColorPicker from '@view/components/ColorPicker';
@@ -170,15 +179,16 @@ I used React Navigation instead of Expo Router, because the task asks for screen
 
 ## Working process
 
-Each step of the task has its own branch and one commit. Every branch starts from the previous step, so the history reads step by step (`git log --oneline --all --graph`):
+Each step of the task has its own branch. Steps 1 to 4 and 6 start from the previous step. Step 5 (tests) was done last, so it starts from `main` and tests the final code (`git log --oneline --all --graph`):
 
 1. `feature/step-1-layout`: Expo + TypeScript project, navigation, path aliases, theme, components, and the product details and product list screens built from the layout, using local mock data.
 2. `feature/step-2-state-management`: Redux Toolkit store, cart slice, `addToBag` thunk, bag screen and the cart badge in the header.
 3. `feature/step-3-api-data`: all products in one json file (`api/product.json`), served from a remote GitHub raw url and loaded with RTK Query, with loading and error states. The local mock is removed.
 4. `feature/step-4-account-screen`: user slice with a `createAsyncThunk` for the Rick and Morty API, the My Account screen and bottom tabs.
-5. `feature/step-6-eas`: EAS Build profiles (iOS simulator + Android APK), EAS Update on the `preview` channel, this README and [DEPLOYMENT.md](./DEPLOYMENT.md). This is also where `main` points.
+5. `feature/step-5-tests`: Jest + React Native Testing Library setup, unit, component and functional tests, Maestro flows and the test scenarios in [TESTING.md](./TESTING.md).
+6. `feature/step-6-eas`: EAS Build profiles (iOS simulator + Android APK), EAS Update on the `preview` channel, this README and [DEPLOYMENT.md](./DEPLOYMENT.md).
 
-Step 5 (tests) was left out of scope for this project.
+Later fixes (bundled `product.json` fallback, account screen changes) and the step 5 branch are merged into `main`.
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/).
 
@@ -186,5 +196,5 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 
 - Persist the bag (redux-persist + AsyncStorage)
 - Real product images and a proper image gallery with swipe
-- Unit tests for the slices/thunks and a couple of component tests
+- Run the tests on every pull request (GitHub Actions) and the Maestro flows on EAS builds
 - Pagination for the product list once there are more products
