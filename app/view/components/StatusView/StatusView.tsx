@@ -2,7 +2,7 @@ import React from 'react';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 
 // Theme
-import { colors } from '@theme';
+import { colors, pressedStyle } from '@theme';
 import styles from './styles';
 
 type Props = {
@@ -19,7 +19,7 @@ const StatusView = ({ loading, message, onRetry }: Props) => (
       <>
         {message ? <Text style={styles.message}>{message}</Text> : null}
         {onRetry ? (
-          <Pressable style={styles.button} onPress={onRetry}>
+          <Pressable style={({ pressed }) => [styles.button, pressed && pressedStyle]} onPress={onRetry}>
             <Text style={styles.buttonText}>TRY AGAIN</Text>
           </Pressable>
         ) : null}
