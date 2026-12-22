@@ -202,5 +202,5 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 
 - Persist the bag (redux-persist + AsyncStorage)
 - Real product images and a proper image gallery with swipe
-- Run the tests on every pull request (GitHub Actions) and the Maestro flows on EAS builds
+- Run the Maestro flows on EAS builds
 - Pagination for the product list once there are more products

@@ -1,6 +1,9 @@
 import { Alert } from 'react-native';
 import { fireEvent, screen } from '@testing-library/react-native';
 
+// Core
+import { MAX_QUANTITY } from '@store/slices/cartSlice';
+
 // Utils
 import { mockApis } from '@test/apiMocks';
 import { renderApp } from '@test/render';
@@ -48,6 +51,21 @@ describe('BagScreen', () => {
 
     await fireEvent.press(screen.getByLabelText('Decrease quantity'));
     expect(store.getState().cart.items[0].quantity).toBe(1);
+  });
+
+  it('disables - at 1 and + at the max quantity', async () => {
+    await addRedTeeAndOpenBag();
+
+    expect(screen.getByLabelText('Decrease quantity')).toBeDisabled();
+    expect(screen.getByLabelText('Increase quantity')).toBeEnabled();
+
+    for (let i = 1; i < MAX_QUANTITY; i++) {
+      await fireEvent.press(screen.getByLabelText('Increase quantity'));
+    }
+
+    expect(screen.getByText(String(MAX_QUANTITY))).toBeOnTheScreen();
+    expect(screen.getByLabelText('Increase quantity')).toBeDisabled();
+    expect(screen.getByLabelText('Decrease quantity')).toBeEnabled();
   });
 
   it('removes an item', async () => {

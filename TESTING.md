@@ -29,7 +29,9 @@ npm run test:coverage  # with a coverage report (coverage/lcov-report/index.html
 npm run typecheck
 ```
 
-Current result: **14 suites, 64 tests, all passing.** Line coverage is about 93%.
+Current result: **14 suites, 67 tests, all passing.** Line coverage is about 93%.
+
+On GitHub Actions (`.github/workflows/ci.yml`) every push to `main` and every pull request runs lint, typecheck, the prettier check and the tests.
 
 ### End-to-end (Maestro)
 
@@ -90,7 +92,9 @@ The Maestro flows were written for this app but have not been run yet, because M
 | HD-04 | Search with no matches | "No products found" | ✅ |
 | HD-05 | Tap a product in the list | Its details open | ✅ 🤖 |
 | HD-06 | Tap the logo | Goes back to the first product | ✅ 🤖 |
-| HD-07 | Pull to refresh on the list | Data is fetched again | 👀 |
+| HD-07 | Tap the logo on the first screen | Nothing happens, no unhandled `POP_TO_TOP` warning | ✅ `ProductListScreen.test.tsx` |
+| HD-08 | Switch category or search again on the list | The list is replaced, screens don't stack up | ✅ |
+| HD-09 | Pull to refresh on the list | Data is fetched again | 👀 |
 
 ### Bag
 
@@ -102,6 +106,7 @@ The Maestro flows were written for this app but have not been run yet, because M
 | BG-04 | Remove an item | Line removed, empty state shown | ✅ |
 | BG-05 | Checkout | "Order placed" alert, bag cleared, badge gone | ✅ 🤖 |
 | BG-06 | Count and total with several lines | Correct sums | ✅ `selectors.test.ts` |
+| BG-07 | Quantity at 1 / at the max (10) | − is disabled at 1, + is disabled at 10 | ✅ `BagScreen.test.tsx` |
 
 ### My account
 
@@ -127,6 +132,7 @@ The Maestro flows were written for this app but have not been run yet, because M
 ### Manual checks before a release 👀
 
 - iOS and Android, a small phone (iPhone SE) and a large one: the layout matches the design, and the category row fits.
+- Every button is at least 44x44pt and dims while pressed, and the "See more products" cards wrap instead of running off a 375pt screen (iPhone SE).
 - Dark mode is off (`userInterfaceStyle: light`) and the app still looks right.
 - VoiceOver / TalkBack read sizes, colors, the bag button and the quantity buttons.
 - Airplane mode on launch: products still show (bundled data), My Account shows the error, then online and "Try again".
@@ -134,6 +140,6 @@ The Maestro flows were written for this app but have not been run yet, because M
 
 ## What I would add next
 
-- Run `npm test` and `npm run typecheck` on every pull request (GitHub Actions), and the Maestro flows on the EAS builds ([EAS Workflows](https://docs.expo.dev/eas/workflows/get-started/) can run Maestro).
+- Run the Maestro flows on the EAS builds ([EAS Workflows](https://docs.expo.dev/eas/workflows/get-started/) can run Maestro).
 - A schema check (for example zod) for `product.json`, so a remote file with a wrong shape falls back to the bundled data instead of only checking for the `products` array.
 - Visual regression screenshots of the product details screen against the layout.

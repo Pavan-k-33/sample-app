@@ -1,5 +1,5 @@
 import { Alert } from 'react-native';
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { fireEvent, screen } from '@testing-library/react-native';
 
 // Utils
 import { getProduct } from '@test/fixtures';
