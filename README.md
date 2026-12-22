@@ -64,10 +64,10 @@ Every button is at least 44x44pt (`TOUCH_SIZE` in `app/theme`) and dims while pr
 All product data comes from one remote json file:
 
 ```
-https://raw.githubusercontent.com/Pavan-k-33/sample-data/main/product.json
+https://swapconnect-assets.s3.eu-central-1.amazonaws.com/products.json
 ```
 
-A copy of the same file is kept in [`api/product.json`](./api/product.json) as the source. If you change it, push it to the `sample-data` repo too. This copy is also bundled into the app (including EAS builds and updates): if the GitHub url can't be reached (offline, blocked network, 10s timeout, rate limit) or the remote file doesn't match the product schema (`app/services/schemas.ts`, zod), the products are loaded from it instead. The file has a `products` array, and each item is a full product:
+The file is hosted on AWS S3 (bucket `swapconnect-assets`, `eu-central-1`). A copy of the same file is kept in [`api/products.json`](./api/products.json) as the source. If you change it, upload it to the bucket too. This copy is also bundled into the app (including EAS builds and updates): if S3 can't be reached (offline, blocked network, 10s timeout, rate limit) or the remote file doesn't match the product schema (`app/services/schemas.ts`, zod), the products are loaded from it instead. The file has a `products` array, and each item is a full product:
 
 ```json
 {
@@ -95,13 +95,15 @@ The app loads the file once (RTK Query caches it) and uses it everywhere:
 - **See more products** turns `relatedProductIds` into products from the same array. Unknown ids are skipped, and the section is hidden when nothing is left.
 - **Product list** filters the array by `category` or by search text.
 
-The base url is set in `app/config/index.ts`. To load the data from somewhere else (for example an S3 bucket), set `EXPO_PUBLIC_API_URL` in `.env` to the folder that has `product.json`, then restart with `npx expo start -c`:
+The base url is set in `app/config/index.ts`. To load the data from somewhere else (another bucket, a CDN), set `EXPO_PUBLIC_API_URL` in `.env` to the folder that has `products.json`, then restart with `npx expo start -c`:
 
 ```
 EXPO_PUBLIC_API_URL=https://my-bucket.s3.eu-west-1.amazonaws.com/api
 ```
 
-If the request fails (no internet, timeout after 15s, bad json), the screens show an error with a **Try again** button. Product images are placeholders from placehold.co, so you can swap them for real image URLs in the json.
+For EAS builds and updates the same variable can be set per environment on EAS (`eas env:list --environment preview`). It wins over the default url.
+
+If the request fails (no internet, timeout after 10s, bad json), the bundled copy is shown instead. Product images are placeholders from placehold.co, so you can swap them for real image URLs in the json.
 
 The user on the account screen comes from `https://rickandmortyapi.com/api/character/1`. Since there is no login, character `1` stands in for the logged-in user.
 
@@ -123,7 +125,7 @@ App.tsx                    -> providers (redux, safe area) + navigator
 jest.setup.ts              -> jest setup (safe area mock, cleanup)
 test/                      -> test helpers: fixtures, fetch mock, render with store
 .maestro/                  -> end-to-end flows
-api/product.json           -> source copy of the remote product data, bundled as offline fallback
+api/products.json          -> source copy of the remote product data (S3), bundled as offline fallback
 app/
   config/                  -> api urls, constants
   navigation/              -> bottom tabs (Shop, Account) + shop stack
@@ -197,7 +199,7 @@ Each step of the task has its own branch. Steps 1 to 4 and 6 start from the prev
 5. `feature/step-5-tests`: Jest + React Native Testing Library setup, unit, component and functional tests, Maestro flows and the test scenarios in [TESTING.md](./TESTING.md).
 6. `feature/step-6-eas`: EAS Build profiles (iOS simulator + Android APK), EAS Update on the `preview` channel, this README and [DEPLOYMENT.md](./DEPLOYMENT.md).
 
-Later fixes (bundled `product.json` fallback, account screen changes) and the step 5 branch are merged into `main`.
+Later fixes (products moved from GitHub to AWS S3, bundled `products.json` fallback, account screen changes) and the step 5 branch are merged into `main`.
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/).
 

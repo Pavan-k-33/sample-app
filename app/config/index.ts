@@ -1,10 +1,10 @@
-// Product data is hosted on GitHub (raw file). Can be pointed to another host
-// (S3 bucket etc.) with EXPO_PUBLIC_API_URL, without a trailing slash.
-const DEFAULT_API_URL = 'https://raw.githubusercontent.com/Pavan-k-33/sample-data/main';
+// Product data is hosted on AWS S3. Can be pointed to another host
+// with EXPO_PUBLIC_API_URL (the folder that has products.json, without a trailing slash).
+const DEFAULT_API_URL = 'https://swapconnect-assets.s3.eu-central-1.amazonaws.com';
 
 export const API_URL = process.env.EXPO_PUBLIC_API_URL?.replace(/\/+$/, '') || DEFAULT_API_URL;
 
-export const PRODUCTS_PATH = 'product.json';
+export const PRODUCTS_PATH = 'products.json';
 
 export const RICK_AND_MORTY_URL = 'https://rickandmortyapi.com/api';
 

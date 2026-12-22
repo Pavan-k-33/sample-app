@@ -17,7 +17,7 @@ Some rules the tests follow:
 
 - **Test behaviour, not implementation.** Queries use what a user sees: text, accessibility labels and roles (`getByRole('button', { name: 'M' })`). A `testID` is used only where nothing visible fits (the main image and the bag counter).
 - **Mock at the edge.** The only thing mocked is `global.fetch` (`test/mockFetch.ts`). Redux, RTK Query, thunks and navigation all run for real, so a functional test fails if the pieces don't fit together.
-- **Real data.** The fixtures load `api/product.json`, the same file that is served from the remote URL. A broken change to the data (for example a related id that doesn't exist) fails the tests.
+- **Real data.** The fixtures load `api/products.json`, the same file that is served from S3. A broken change to the data (for example a related id that doesn't exist) fails the tests.
 - **A fresh store for each test.** `setupStore()` in `app/store/index.ts` creates a new store, so tests never share state.
 
 ## Running the tests
@@ -29,7 +29,7 @@ npm run test:coverage  # with a coverage report (coverage/lcov-report/index.html
 npm run typecheck
 ```
 
-Current result: **14 suites, 72 tests, all passing.** Line coverage is about 93%.
+Current result: **14 suites, 73 tests, all passing.** Line coverage is about 93%.
 
 On GitHub Actions (`.github/workflows/ci.yml`) every push to `main` and every pull request runs lint, typecheck, the prettier check and the tests.
 
@@ -54,7 +54,7 @@ The Maestro flows were written for this app but have not been run yet, because M
 
 | File | What it does |
 | --- | --- |
-| `fixtures.ts` | Products from `api/product.json`, plus a Rick and Morty character |
+| `fixtures.ts` | Products from `api/products.json`, plus a Rick and Morty character |
 | `mockFetch.ts` | `mockFetch([{ match, status, body, error }])` answers requests by URL |
 | `apiMocks.ts` | `mockApis()`: the happy path for both APIs |
 | `render.tsx` | `renderWithStore()` and `renderApp()` (the whole app with navigation) |
@@ -78,8 +78,8 @@ The Maestro flows were written for this app but have not been run yet, because M
 | PD-08 | Change the color | Main image and color name change | ✅ 🤖 |
 | PD-09 | Tap the image | Fullscreen preview opens and closes with ✕ | ✅ 🤖 |
 | PD-10 | Tap a related product | That product's details open, and back returns to the previous one | ✅ 🤖 |
-| PD-11 | The remote `product.json` returns an error | Products load from the bundled `api/product.json`, no error screen | ✅ |
-| PD-12 | No internet / blocked GitHub / slow network (10s timeout) | Same as PD-11, the bundled data is shown | ✅ `productApi.test.ts`, 👀 airplane mode on an EAS build |
+| PD-11 | The remote `products.json` returns an error | Products load from the bundled `api/products.json`, no error screen | ✅ |
+| PD-12 | No internet / S3 not reachable / slow network (10s timeout) | Same as PD-11, the bundled data is shown | ✅ `productApi.test.ts`, 👀 airplane mode on an EAS build |
 | PD-13 | Product id not in the data | "This product is not available." | 👀 |
 
 ### Header, categories and search
@@ -124,9 +124,9 @@ The Maestro flows were written for this app but have not been run yet, because M
 
 | ID | Scenario | Expected | Covered by |
 | --- | --- | --- | --- |
-| API-01 | Products request | Calls `<API_URL>/product.json` and returns the `products` array | ✅ `productApi.test.ts` |
-| API-02 | Error status (e.g. 404) | Falls back to the bundled `api/product.json` | ✅ |
-| API-03 | Network error | Falls back to the bundled `api/product.json` | ✅ |
+| API-01 | Products request | Calls `<API_URL>/products.json` (by default `https://swapconnect-assets.s3.eu-central-1.amazonaws.com/products.json`) and returns the `products` array | ✅ `productApi.test.ts` |
+| API-02 | Error status (e.g. 404) | Falls back to the bundled `api/products.json` | ✅ |
+| API-03 | Network error | Falls back to the bundled `api/products.json` | ✅ |
 | API-04 | Response without a `products` array | Falls back to the bundled data, no crash | ✅ |
 | API-05 | Remote data differs from the bundled copy | The remote data is used | ✅ |
 | API-06 | A remote product has the wrong shape (zod schema) | Falls back to the bundled data | ✅ |

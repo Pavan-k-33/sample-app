@@ -28,7 +28,7 @@ afterEach(() => {
 });
 
 describe('productApi.getProducts', () => {
-  it('requests product.json from the api url and returns the products array', async () => {
+  it('requests products.json from the api url and returns the products array', async () => {
     const fetchSpy = mockFetch([{ match: PRODUCTS_PATH, body: productsResponse }]);
     const store = createStore();
 
@@ -38,7 +38,18 @@ describe('productApi.getProducts', () => {
     expect(result.data).toEqual(products);
   });
 
-  it('uses the bundled product.json when the remote file returns an error', async () => {
+  it('loads products.json from the S3 bucket by default', async () => {
+    const fetchSpy = mockFetch([{ match: PRODUCTS_PATH, body: productsResponse }]);
+    const store = createStore();
+
+    await store.dispatch(productApi.endpoints.getProducts.initiate());
+
+    expect(requestedUrl(fetchSpy)).toBe(
+      'https://swapconnect-assets.s3.eu-central-1.amazonaws.com/products.json',
+    );
+  });
+
+  it('uses the bundled products.json when the remote file returns an error', async () => {
     mockFetch([{ match: PRODUCTS_PATH, status: 404, body: { message: 'Not found' } }]);
     const store = createStore();
 
@@ -48,7 +59,7 @@ describe('productApi.getProducts', () => {
     expect(result.data).toEqual(products);
   });
 
-  it('uses the bundled product.json when there is no internet', async () => {
+  it('uses the bundled products.json when there is no internet', async () => {
     mockFetch([{ match: PRODUCTS_PATH, error: new TypeError('Network request failed') }]);
     const store = createStore();
 
@@ -57,7 +68,7 @@ describe('productApi.getProducts', () => {
     expect(result.data).toEqual(products);
   });
 
-  it('uses the bundled product.json when the response has no products array', async () => {
+  it('uses the bundled products.json when the response has no products array', async () => {
     mockFetch([{ match: PRODUCTS_PATH, body: { items: [] } }]);
     const store = createStore();
 
@@ -66,7 +77,7 @@ describe('productApi.getProducts', () => {
     expect(result.data).toEqual(products);
   });
 
-  it('uses the bundled product.json when a remote product has the wrong shape', async () => {
+  it('uses the bundled products.json when a remote product has the wrong shape', async () => {
     const broken = { ...products[0], price: 'free', colors: [] };
     mockFetch([{ match: PRODUCTS_PATH, body: { products: [broken] } }]);
     const store = createStore();
@@ -105,7 +116,7 @@ describe('product data', () => {
     });
   });
 
-  it('the bundled product.json matches the product schema', () => {
+  it('the bundled products.json matches the product schema', () => {
     expect(productsResponseSchema.safeParse(productsResponse).success).toBe(true);
   });
 

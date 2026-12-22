@@ -1,5 +1,5 @@
 // Same file that is published to the remote url, so tests run against real data
-import data from '../api/product.json';
+import data from '../api/products.json';
 
 // Types
 import { Character } from '@app-types/user';

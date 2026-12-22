@@ -7,10 +7,10 @@ import { productsResponseSchema } from './schemas';
 // Types
 import { Product } from '@app-types/product';
 
-// Copy of the remote file that ships inside the app bundle. Used when GitHub
+// Copy of the remote file that ships inside the app bundle. Used when S3
 // can't be reached (offline, blocked network, timeout, rate limit) or the
 // remote file doesn't match the product schema.
-import localProducts from '../../api/product.json';
+import localProducts from '../../api/products.json';
 
 type ProductsResponse = { products: Product[] };
 
@@ -22,7 +22,7 @@ export const productApi = createApi({
   endpoints: (builder) => ({
     getProducts: builder.query<Product[], void>({
       queryFn: async (_arg, api, extraOptions) => {
-        // raw.githubusercontent.com sends text/plain, so parse it as json explicitly
+        // always parse as json, even if a host sends the file with another content type
         const result = await remoteQuery({ url: PRODUCTS_PATH, responseHandler: 'json' }, api, extraOptions);
         const remote = productsResponseSchema.safeParse(result.data);
 
@@ -32,7 +32,7 @@ export const productApi = createApi({
 
         if (__DEV__) {
           console.warn(
-            'Remote products not available, using bundled product.json',
+            'Remote products not available, using bundled products.json',
             result.error ?? remote.error,
           );
         }

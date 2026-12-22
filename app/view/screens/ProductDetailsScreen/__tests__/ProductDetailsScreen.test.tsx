@@ -1,6 +1,9 @@
 import { Alert } from 'react-native';
 import { fireEvent, screen } from '@testing-library/react-native';
 
+// Core
+import { PRODUCTS_PATH } from '@config';
+
 // Utils
 import { getProduct } from '@test/fixtures';
 import { mockApis } from '@test/apiMocks';
@@ -106,7 +109,7 @@ describe('ProductDetailsScreen', () => {
   });
 
   it('still shows the product from the bundled json when the remote file fails', async () => {
-    mockFetch([{ match: 'product.json', status: 500 }]);
+    mockFetch([{ match: PRODUCTS_PATH, status: 500 }]);
     await renderApp();
 
     expect(await screen.findByText(red.title)).toBeOnTheScreen();
