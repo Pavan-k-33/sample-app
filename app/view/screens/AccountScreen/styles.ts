@@ -23,6 +23,15 @@ export default StyleSheet.create({
     color: colors.text,
     textAlign: 'center',
   },
+  refreshError: {
+    marginTop: spacing.md,
+    padding: spacing.sm,
+    borderRadius: 3,
+    backgroundColor: '#FDECEE',
+    color: colors.danger,
+    fontSize: 13,
+    textAlign: 'center',
+  },
   profile: {
     alignItems: 'center',
     marginTop: spacing.lg,

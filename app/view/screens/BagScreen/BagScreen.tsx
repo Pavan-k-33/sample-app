@@ -1,6 +1,7 @@
 import React from 'react';
-import { Alert, FlatList, Image, Pressable, Text, View } from 'react-native';
+import { Alert, FlatList, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Image } from 'expo-image';
 import { MaterialIcons } from '@expo/vector-icons';
 
 // Core
@@ -20,6 +21,8 @@ import { colors, pressedStyle } from '@theme';
 import styles from './styles';
 
 type Props = ShopScreenProps<'Bag'>;
+
+const Separator = () => <View style={styles.separator} />;
 
 const BagScreen = ({ navigation }: Props) => {
   const dispatch = useAppDispatch();
@@ -106,7 +109,7 @@ const BagScreen = ({ navigation }: Props) => {
         keyExtractor={(item) => item.key}
         renderItem={renderItem}
         contentContainerStyle={styles.list}
-        ItemSeparatorComponent={() => <View style={styles.separator} />}
+        ItemSeparatorComponent={Separator}
         ListEmptyComponent={
           <View style={styles.empty}>
             <MaterialIcons name="shopping-bag" size={48} color={colors.border} />

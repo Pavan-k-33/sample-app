@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect } from 'react';
-import { Image, RefreshControl, ScrollView, Text, View } from 'react-native';
+import { RefreshControl, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Image } from 'expo-image';
 import { MaterialIcons } from '@expo/vector-icons';
 
 // Core
@@ -70,6 +71,13 @@ const AccountScreen = () => {
         refreshControl={<RefreshControl refreshing={status === 'loading'} onRefresh={loadUser} />}
       >
         <Text style={styles.screenTitle}>MY ACCOUNT</Text>
+
+        {/* pull to refresh failed, keep the old profile but tell the user */}
+        {status === 'failed' && error ? (
+          <Text style={styles.refreshError} accessibilityRole="alert">
+            {error}
+          </Text>
+        ) : null}
 
         <View style={styles.profile}>
           <Image source={{ uri: profile.image }} style={styles.avatar} />

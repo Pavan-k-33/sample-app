@@ -1,5 +1,6 @@
-import React from 'react';
-import { Image, Modal, Pressable, View } from 'react-native';
+import React, { memo } from 'react';
+import { Modal, Pressable, View } from 'react-native';
+import { Image } from 'expo-image';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -19,7 +20,7 @@ const ImagePreviewModal = ({ visible, uri, onClose }: Props) => {
   return (
     <Modal visible={visible} animationType="fade" onRequestClose={onClose} statusBarTranslucent>
       <View style={styles.container}>
-        {uri ? <Image source={{ uri }} style={styles.image} resizeMode="contain" /> : null}
+        {uri ? <Image source={{ uri }} style={styles.image} contentFit="contain" /> : null}
         <Pressable
           onPress={onClose}
           style={({ pressed }) => [styles.closeButton, { top: insets.top + 4 }, pressed && pressedStyle]}
@@ -32,4 +33,4 @@ const ImagePreviewModal = ({ visible, uri, onClose }: Props) => {
   );
 };
 
-export default ImagePreviewModal;
+export default memo(ImagePreviewModal);

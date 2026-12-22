@@ -1,5 +1,6 @@
-import React from 'react';
-import { Image, Pressable, StyleProp, Text, View, ViewStyle } from 'react-native';
+import React, { memo } from 'react';
+import { Pressable, StyleProp, Text, View, ViewStyle } from 'react-native';
+import { Image } from 'expo-image';
 
 // Utils
 import { formatPrice } from '@utils/format';
@@ -25,7 +26,7 @@ const ProductCard = ({ product, onPress, showInfo = false, style }: Props) => (
     accessibilityLabel={product.title}
   >
     <View style={styles.imageWrapper}>
-      <Image source={{ uri: product.thumbnail }} style={styles.image} />
+      <Image source={{ uri: product.thumbnail }} style={styles.image} transition={150} />
     </View>
     {showInfo && (
       <View style={styles.info}>
@@ -38,4 +39,4 @@ const ProductCard = ({ product, onPress, showInfo = false, style }: Props) => (
   </Pressable>
 );
 
-export default ProductCard;
+export default memo(ProductCard);

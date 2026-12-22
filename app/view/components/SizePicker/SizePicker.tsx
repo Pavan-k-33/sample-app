@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 // Theme
@@ -31,4 +31,4 @@ const SizePicker = ({ sizes, selected, onSelect }: Props) => (
   </View>
 );
 
-export default SizePicker;
+export default memo(SizePicker);

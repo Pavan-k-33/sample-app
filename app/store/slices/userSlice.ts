@@ -1,7 +1,8 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
 // Core
-import { RICK_AND_MORTY_URL } from '@config';
+import { REQUEST_TIMEOUT, RICK_AND_MORTY_URL } from '@config';
+import { characterSchema } from '@services/schemas';
 
 // Types
 import { Character } from '@app-types/user';
@@ -25,15 +26,34 @@ const initialState: UserState = {
 
 export const fetchCurrentUser = createAsyncThunk<Character, void, { rejectValue: string }>(
   'user/fetchCurrentUser',
-  async (_, { rejectWithValue }) => {
+  async (_, { rejectWithValue, signal }) => {
+    // fetch has no timeout of its own, so abort it after REQUEST_TIMEOUT
+    const controller = new AbortController();
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, REQUEST_TIMEOUT);
+    signal.addEventListener('abort', () => controller.abort());
+
     try {
-      const response = await fetch(`${RICK_AND_MORTY_URL}/character/${CURRENT_USER_ID}`);
+      const response = await fetch(`${RICK_AND_MORTY_URL}/character/${CURRENT_USER_ID}`, {
+        signal: controller.signal,
+      });
       if (!response.ok) {
         return rejectWithValue(`Request failed with status ${response.status}`);
       }
-      return (await response.json()) as Character;
+
+      const user = characterSchema.safeParse(await response.json());
+      if (!user.success) {
+        return rejectWithValue('We received unexpected data. Please try again later.');
+      }
+      return user.data;
     } catch {
+      if (timedOut) return rejectWithValue('The request timed out. Please try again.');
       return rejectWithValue('Please check your internet connection and try again.');
+    } finally {
+      clearTimeout(timer);
     }
   },
 );

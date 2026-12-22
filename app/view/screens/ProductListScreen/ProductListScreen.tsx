@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { FlatList, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -34,9 +34,17 @@ const ProductListScreen = ({ route, navigation }: Props) => {
 
   const heading = query ? `Results for "${query}"` : category?.toUpperCase();
 
-  const openProduct = (item: ProductSummary) => {
-    navigation.push('ProductDetails', { productId: item.id });
-  };
+  const openProduct = useCallback(
+    (item: ProductSummary) => navigation.push('ProductDetails', { productId: item.id }),
+    [navigation],
+  );
+
+  const renderItem = useCallback(
+    ({ item }: { item: ProductSummary }) => (
+      <ProductCard product={item} onPress={openProduct} showInfo style={styles.card} />
+    ),
+    [openProduct],
+  );
 
   const renderEmpty = () => {
     if (isLoading) return <StatusView loading />;
@@ -66,9 +74,7 @@ const ProductListScreen = ({ route, navigation }: Props) => {
         refreshing={isFetching && !isLoading}
         onRefresh={refetch}
         ListEmptyComponent={renderEmpty()}
-        renderItem={({ item }) => (
-          <ProductCard product={item} onPress={openProduct} showInfo style={styles.card} />
-        )}
+        renderItem={renderItem}
       />
     </SafeAreaView>
   );

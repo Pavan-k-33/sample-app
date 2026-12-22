@@ -8,4 +8,7 @@ export const PRODUCTS_PATH = 'product.json';
 
 export const RICK_AND_MORTY_URL = 'https://rickandmortyapi.com/api';
 
+// how long a request can take before we give up (ms)
+export const REQUEST_TIMEOUT = 10000;
+
 export const DEFAULT_PRODUCT_ID = 'tiger-medium-red';

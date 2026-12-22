@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 
 // Theme
@@ -28,4 +28,4 @@ const StatusView = ({ loading, message, onRetry }: Props) => (
   </View>
 );
 
-export default StatusView;
+export default memo(StatusView);

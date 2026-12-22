@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from 'react';
-import { Alert, Image, Pressable, ScrollView, Text, View } from 'react-native';
+import React, { useCallback, useMemo, useState } from 'react';
+import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Image } from 'expo-image';
 import { MaterialIcons } from '@expo/vector-icons';
 
 // Core
@@ -22,7 +23,7 @@ import { formatPrice } from '@utils/format';
 
 // Types
 import { ShopScreenProps } from '@navigation/types';
-import { Product, ProductSummary } from '@app-types/product';
+import { Product, ProductColor, ProductSummary } from '@app-types/product';
 
 // Theme
 import { colors, pressedStyle } from '@theme';
@@ -48,6 +49,13 @@ const ProductDetailsScreen = ({ route, navigation }: Props) => {
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [selectedColorId, setSelectedColorId] = useState<string>();
   const [previewVisible, setPreviewVisible] = useState(false);
+
+  const openProduct = useCallback(
+    (item: ProductSummary) => navigation.push('ProductDetails', { productId: item.id }),
+    [navigation],
+  );
+  const selectColor = useCallback((color: ProductColor) => setSelectedColorId(color.id), []);
+  const closePreview = useCallback(() => setPreviewVisible(false), []);
 
   const renderContent = () => {
     if (isLoading) return <StatusView loading />;
@@ -77,10 +85,6 @@ const ProductDetailsScreen = ({ route, navigation }: Props) => {
       ]);
     };
 
-    const openProduct = (item: ProductSummary) => {
-      navigation.push('ProductDetails', { productId: item.id });
-    };
-
     return (
       <View style={styles.body}>
         <Pressable
@@ -92,7 +96,8 @@ const ProductDetailsScreen = ({ route, navigation }: Props) => {
             testID="product-image"
             source={{ uri: mainImage }}
             style={styles.image}
-            resizeMode="contain"
+            contentFit="contain"
+            transition={150}
           />
           <MaterialIcons name="fullscreen" size={26} color={colors.black} style={styles.expandIcon} />
         </Pressable>
@@ -105,11 +110,7 @@ const ProductDetailsScreen = ({ route, navigation }: Props) => {
         </View>
 
         <View style={styles.section}>
-          <ColorPicker
-            options={product.colors}
-            selectedId={colorId}
-            onSelect={(color) => setSelectedColorId(color.id)}
-          />
+          <ColorPicker options={product.colors} selectedId={colorId} onSelect={selectColor} />
         </View>
 
         <Pressable
@@ -149,11 +150,7 @@ const ProductDetailsScreen = ({ route, navigation }: Props) => {
           </>
         )}
 
-        <ImagePreviewModal
-          visible={previewVisible}
-          uri={mainImage}
-          onClose={() => setPreviewVisible(false)}
-        />
+        <ImagePreviewModal visible={previewVisible} uri={mainImage} onClose={closePreview} />
       </View>
     );
   };

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 // Types
@@ -42,4 +42,4 @@ const ColorPicker = ({ options, selectedId, onSelect }: Props) => {
   );
 };
 
-export default ColorPicker;
+export default memo(ColorPicker);

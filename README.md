@@ -55,6 +55,8 @@ iOS and Android builds are made with EAS Build, and JS changes go out over the a
 | Add to bag button | Adds the item to the bag. The same product, size and color goes into one line |
 | See more products | Opens that product's details. The cards wrap to a new line on small screens |
 
+Images use `expo-image`, which caches them in memory and on disk. Shared components are wrapped in `React.memo` and get stable callbacks (`useCallback`) from the screens.
+
 Every button is at least 44x44pt (`TOUCH_SIZE` in `app/theme`) and dims while pressed (`pressedStyle`). In the bag, + is disabled at the max quantity (10) and − at 1.
 
 ## API
@@ -65,7 +67,7 @@ All product data comes from one remote json file:
 https://raw.githubusercontent.com/Pavan-k-33/sample-data/main/product.json
 ```
 
-A copy of the same file is kept in [`api/product.json`](./api/product.json) as the source. If you change it, push it to the `sample-data` repo too. This copy is also bundled into the app (including EAS builds and updates): if the GitHub url can't be reached (offline, blocked network, 10s timeout, rate limit), the products are loaded from it instead. The file has a `products` array, and each item is a full product:
+A copy of the same file is kept in [`api/product.json`](./api/product.json) as the source. If you change it, push it to the `sample-data` repo too. This copy is also bundled into the app (including EAS builds and updates): if the GitHub url can't be reached (offline, blocked network, 10s timeout, rate limit) or the remote file doesn't match the product schema (`app/services/schemas.ts`, zod), the products are loaded from it instead. The file has a `products` array, and each item is a full product:
 
 ```json
 {
@@ -108,6 +110,7 @@ The user on the account screen comes from `https://rickandmortyapi.com/api/chara
 Everything goes through Redux Toolkit:
 
 - **RTK Query** (`app/services/productApi.ts`) fetches products. Caching, loading and error states come for free, so screens just call `useGetProductsQuery`.
+- Both APIs have a 10s timeout (`REQUEST_TIMEOUT` in `app/config`) and their responses are checked with zod schemas before they reach the store.
 - **Redux thunk** handles the rest:
   - `addToBag` (`app/store/thunks/cartThunks.ts`) checks the current cart and either adds a new line or increases the quantity (max 10).
   - `fetchCurrentUser` (`app/store/slices/userSlice.ts`) is a `createAsyncThunk` that loads the user from the Rick and Morty API.
@@ -124,7 +127,7 @@ api/product.json           -> source copy of the remote product data, bundled as
 app/
   config/                  -> api urls, constants
   navigation/              -> bottom tabs (Shop, Account) + shop stack
-  services/                -> RTK Query api
+  services/                -> RTK Query api, zod schemas for the remote json
   store/                   -> store, slices, thunks, selectors, typed hooks
   theme/                   -> colors and spacing
   types/                   -> product, cart and user types

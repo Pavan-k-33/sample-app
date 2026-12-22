@@ -1,5 +1,5 @@
 // Core
-import { RICK_AND_MORTY_URL } from '@config';
+import { REQUEST_TIMEOUT, RICK_AND_MORTY_URL } from '@config';
 import { setupStore } from '@store';
 import { CURRENT_USER_ID, fetchCurrentUser } from '@store/slices/userSlice';
 
@@ -20,7 +20,9 @@ describe('fetchCurrentUser thunk', () => {
     expect(store.getState().user.status).toBe('loading');
     await promise;
 
-    expect(fetchSpy).toHaveBeenCalledWith(`${RICK_AND_MORTY_URL}/character/${CURRENT_USER_ID}`);
+    expect(fetchSpy).toHaveBeenCalledWith(`${RICK_AND_MORTY_URL}/character/${CURRENT_USER_ID}`, {
+      signal: expect.any(AbortSignal),
+    });
     expect(store.getState().user).toEqual({ profile: rick, status: 'succeeded', error: null });
   });
 
@@ -45,6 +47,36 @@ describe('fetchCurrentUser thunk', () => {
 
     expect(store.getState().user.status).toBe('failed');
     expect(store.getState().user.error).toMatch(/internet connection/);
+  });
+
+  it('gives up after the request timeout', async () => {
+    jest.useFakeTimers();
+    // a request that never answers, until it is aborted
+    jest.spyOn(globalThis, 'fetch').mockImplementation(
+      (_input, init) =>
+        new Promise((_resolve, reject) => {
+          init?.signal?.addEventListener('abort', () => reject(new Error('Aborted')));
+        }),
+    );
+    const store = setupStore();
+
+    const promise = store.dispatch(fetchCurrentUser());
+    jest.advanceTimersByTime(REQUEST_TIMEOUT);
+    await promise;
+    jest.useRealTimers();
+
+    expect(store.getState().user.status).toBe('failed');
+    expect(store.getState().user.error).toBe('The request timed out. Please try again.');
+  });
+
+  it('rejects a response that does not look like a character', async () => {
+    mockFetch([{ match: '/character/', body: { id: 1, name: 'Rick' } }]);
+    const store = setupStore();
+
+    await store.dispatch(fetchCurrentUser());
+
+    expect(store.getState().user.status).toBe('failed');
+    expect(store.getState().user.error).toBe('We received unexpected data. Please try again later.');
   });
 
   it('keeps the old profile while it reloads', async () => {

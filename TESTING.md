@@ -29,7 +29,7 @@ npm run test:coverage  # with a coverage report (coverage/lcov-report/index.html
 npm run typecheck
 ```
 
-Current result: **14 suites, 67 tests, all passing.** Line coverage is about 93%.
+Current result: **14 suites, 72 tests, all passing.** Line coverage is about 93%.
 
 On GitHub Actions (`.github/workflows/ci.yml`) every push to `main` and every pull request runs lint, typecheck, the prettier check and the tests.
 
@@ -115,7 +115,10 @@ The Maestro flows were written for this app but have not been run yet, because M
 | AC-01 | Open My Account | User from the Rick and Morty API: avatar, name, status and species, member since, customer id and gender | ✅ 🤖 `AccountScreen.test.tsx` |
 | AC-02 | API error (e.g. 404) | Error message and "Try again", which loads the user | ✅ |
 | AC-03 | Network error | Friendly "check your internet connection" message | ✅ `userSlice.test.ts`, `AccountScreen.test.tsx` |
-| AC-04 | Pull to refresh | User is fetched again, old data stays visible meanwhile | ✅ (state) `userSlice.test.ts`, 👀 gesture |
+| AC-04 | Pull to refresh fails while a profile is shown | The profile stays and the error is shown above it | ✅ `AccountScreen.test.tsx` |
+| AC-05 | Rick and Morty API doesn't answer | Gives up after 10s with "The request timed out" | ✅ `userSlice.test.ts` |
+| AC-06 | Response is not a character | "We received unexpected data" | ✅ `userSlice.test.ts` |
+| AC-07 | Pull to refresh | User is fetched again, old data stays visible meanwhile | ✅ (state) `userSlice.test.ts`, 👀 gesture |
 
 ### Data and API
 
@@ -126,8 +129,9 @@ The Maestro flows were written for this app but have not been run yet, because M
 | API-03 | Network error | Falls back to the bundled `api/product.json` | ✅ |
 | API-04 | Response without a `products` array | Falls back to the bundled data, no crash | ✅ |
 | API-05 | Remote data differs from the bundled copy | The remote data is used | ✅ |
-| API-06 | Second request | Served from cache, `fetch` is called once | ✅ |
-| API-07 | Data integrity | Every related id exists. Every product has sizes and colors | ✅ |
+| API-06 | A remote product has the wrong shape (zod schema) | Falls back to the bundled data | ✅ |
+| API-07 | Second request | Served from cache, `fetch` is called once | ✅ |
+| API-08 | Data integrity | The bundled file matches the schema. Every related id exists. Every product has sizes and colors | ✅ |
 
 ### Manual checks before a release 👀
 
@@ -141,5 +145,4 @@ The Maestro flows were written for this app but have not been run yet, because M
 ## What I would add next
 
 - Run the Maestro flows on the EAS builds ([EAS Workflows](https://docs.expo.dev/eas/workflows/get-started/) can run Maestro).
-- A schema check (for example zod) for `product.json`, so a remote file with a wrong shape falls back to the bundled data instead of only checking for the `products` array.
 - Visual regression screenshots of the product details screen against the layout.

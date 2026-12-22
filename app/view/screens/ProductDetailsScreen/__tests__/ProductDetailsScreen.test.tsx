@@ -9,6 +9,9 @@ import { renderApp } from '@test/render';
 
 const red = getProduct('tiger-medium-red');
 
+// expo-image keeps the source as an array
+const mainImageUri = () => [screen.getByTestId('product-image').props.source].flat()[0]?.uri;
+
 const openApp = async () => {
   mockApis();
   const result = await renderApp();
@@ -75,10 +78,10 @@ describe('ProductDetailsScreen', () => {
     await openApp();
     const green = red.colors.find((c) => c.id === 'green')!;
 
-    expect(screen.getByTestId('product-image').props.source).toEqual({ uri: red.colors[0].image });
+    expect(mainImageUri()).toBe(red.colors[0].image);
     await fireEvent.press(screen.getByRole('button', { name: 'Green' }));
 
-    expect(screen.getByTestId('product-image').props.source).toEqual({ uri: green.image });
+    expect(mainImageUri()).toBe(green.image);
     expect(screen.getByText('Green', { exact: false })).toBeOnTheScreen();
   });
 

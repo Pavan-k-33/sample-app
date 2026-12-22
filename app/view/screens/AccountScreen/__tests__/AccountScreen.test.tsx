@@ -1,7 +1,8 @@
-import { fireEvent, screen } from '@testing-library/react-native';
+import { act, fireEvent, screen } from '@testing-library/react-native';
 
 // Core
 import { PRODUCTS_PATH } from '@config';
+import { fetchCurrentUser } from '@store/slices/userSlice';
 
 // Utils
 import { productsResponse, rick } from '@test/fixtures';
@@ -10,8 +11,9 @@ import { mockFetch } from '@test/mockFetch';
 import { renderApp } from '@test/render';
 
 const openAccount = async () => {
-  await renderApp();
+  const result = await renderApp();
   await fireEvent.press(screen.getByRole('button', { name: /My Account/ }));
+  return result;
 };
 
 describe('AccountScreen', () => {
@@ -50,5 +52,17 @@ describe('AccountScreen', () => {
     await openAccount();
 
     expect(await screen.findByText('Please check your internet connection and try again.')).toBeOnTheScreen();
+  });
+
+  it('keeps the profile and shows the error when a refresh fails', async () => {
+    mockApis();
+    const { store } = await openAccount();
+    await screen.findByText(rick.name);
+
+    mockFetch([{ match: 'rickandmortyapi.com', error: new TypeError('Network request failed') }]);
+    await act(() => store.dispatch(fetchCurrentUser()));
+
+    expect(screen.getByText(rick.name)).toBeOnTheScreen();
+    expect(screen.getByText('Please check your internet connection and try again.')).toBeOnTheScreen();
   });
 });

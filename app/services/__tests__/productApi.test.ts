@@ -1,6 +1,7 @@
 // Core
 import { API_URL, PRODUCTS_PATH } from '@config';
 import { productApi } from '@services/productApi';
+import { productsResponseSchema } from '@services/schemas';
 import { AppStore, setupStore } from '@store';
 
 // Utils
@@ -65,6 +66,16 @@ describe('productApi.getProducts', () => {
     expect(result.data).toEqual(products);
   });
 
+  it('uses the bundled product.json when a remote product has the wrong shape', async () => {
+    const broken = { ...products[0], price: 'free', colors: [] };
+    mockFetch([{ match: PRODUCTS_PATH, body: { products: [broken] } }]);
+    const store = createStore();
+
+    const result = await store.dispatch(productApi.endpoints.getProducts.initiate());
+
+    expect(result.data).toEqual(products);
+  });
+
   it('prefers the remote data when it is available', async () => {
     const remote = { products: [products[1]] };
     mockFetch([{ match: PRODUCTS_PATH, body: remote }]);
@@ -92,6 +103,10 @@ describe('product data', () => {
     products.forEach((product) => {
       product.relatedProductIds.forEach((id) => expect(ids).toContain(id));
     });
+  });
+
+  it('the bundled product.json matches the product schema', () => {
+    expect(productsResponseSchema.safeParse(productsResponse).success).toBe(true);
   });
 
   it('every product has at least one size and one color', () => {

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { memo, useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useNavigation, useRoute } from '@react-navigation/native';
@@ -121,4 +121,4 @@ const Header = ({ activeCategory, initialQuery = '' }: Props) => {
   );
 };
 
-export default Header;
+export default memo(Header);

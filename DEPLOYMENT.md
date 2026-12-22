@@ -12,6 +12,8 @@ The app is built with [EAS Build](https://docs.expo.dev/build/introduction/) and
 
 EAS project: [@pavank0303/sample-app](https://expo.dev/accounts/pavank0303/projects/sample-app)
 
+These builds are version **1.0.0**. Version **1.1.0** adds `expo-image` (native code), so the 1.0.0 builds can't take its updates: run `npm run build:preview` to get 1.1.0 builds, then send updates to those.
+
 Simulator and APK builds don't need an Apple or Google developer account, so anyone can install them:
 
 - **iOS simulator:** download the build, extract it and drag `Sample App.app` onto a booted simulator. Or run `eas build:run -p ios --latest`.
@@ -40,9 +42,9 @@ App identifiers: `com.sampleapp.shop` on both platforms (`app.json`).
 
 ## How OTA updates work here
 
-- `runtimeVersion` uses the **`appVersion`** policy. The runtime is the app `version` (`1.0.0`).
+- `runtimeVersion` uses the **`appVersion`** policy. The runtime is the app `version` (`1.1.0`).
 - A build only accepts updates with the **same runtime version** on **its channel**. The preview builds above listen to `preview`.
-- JS, styles and json changes can go out as an update. When a native dependency is added or upgraded (for example a new `expo-*` package), bump `version` in `app.json` and make a new build. Otherwise an update could need native code the build doesn't have.
+- JS, styles and json changes can go out as an update. When a native dependency is added or upgraded (for example a new `expo-*` package), bump `version` in `app.json` and make a new build. Otherwise an update could need native code the build doesn't have. This happened for `expo-image`: `1.0.0` -> `1.1.0`.
 - The app downloads a new update on launch and uses it on the **next** launch (the default `expo-updates` behaviour).
 
 ## Commands
